@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation Sunflower — Happy Birthday, Anamta</title>
+  <meta
+    name="description"
+    content="Top-secret birthday dossier and sunflower tribute for Anamta, aka Ms. Hitler &amp; Rehman Dakait."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%234A2C11'/%3E%3Cg fill='%23EAB308'%3E%3Cellipse cx='32' cy='10' rx='5' ry='10'/%3E%3Cellipse cx='32' cy='54' rx='5' ry='10'/%3E%3Cellipse cx='10' cy='32' rx='10' ry='5'/%3E%3Cellipse cx='54' cy='32' rx='10' ry='5'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Canvas for Drifting Sunflower Petals & Celebration Confetti -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Sound Control -->
+  <button
+    id="soundToggle"
+    class="sound-toggle"
+    type="button"
+    aria-label="Toggle birthday chimes"
+    aria-pressed="true"
+    title="Sound effects on"
+  >
+    <span class="sound-icon" aria-hidden="true">♪</span>
+    <span class="sound-label">Chimes On</span>
+  </button>
+
+  <!-- ACT 1: SEALED DOSSIER GATE -->
+  <div id="dossierGate" class="dossier-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-meta">
+        <span class="mono-tag">FILE NO. 24-BDAY</span>
+        <span class="stamp-badge stamp-crimson">CLASSIFIED</span>
+      </div>
+
+      <p class="gate-kicker">EYES ONLY • SUBJECT: ANAMTA</p>
+      <h2 id="gateTitle" class="gate-title">
+        Operation <em>Sunflower</em>
+      </h2>
+      <p class="gate-subtitle">
+        Warning: This file contains high-level intelligence on
+        <strong>Ms. Hitler</strong> &amp; <strong>Rehman Dakait</strong>
+        (Dhurandar Division). Proceed only if you are the birthday legend herself.
+      </p>
+
+      <div class="wax-seal-wrap">
+        <button id="unsealBtn" class="wax-seal-btn" type="button" aria-label="Break wax seal and open birthday dossier">
+          <span class="wax-seal-ring"></span>
+          <span class="wax-seal-core">
+            <svg viewBox="0 0 64 64" class="seal-sunflower-svg" aria-hidden="true">
+              <circle cx="32" cy="32" r="10" fill="currentColor" />
+              <g fill="currentColor" opacity="0.9">
+                <ellipse cx="32" cy="11" rx="4" ry="9" />
+                <ellipse cx="32" cy="53" rx="4" ry="9" />
+                <ellipse cx="11" cy="32" rx="9" ry="4" />
+                <ellipse cx="53" cy="32" rx="9" ry="4" />
+                <ellipse cx="17" cy="17" rx="4" ry="8" transform="rotate(-45 17 17)" />
+                <ellipse cx="47" cy="47" rx="4" ry="8" transform="rotate(-45 47 47)" />
+                <ellipse cx="47" cy="17" rx="4" ry="8" transform="rotate(45 47 17)" />
+                <ellipse cx="17" cy="47" rx="4" ry="8" transform="rotate(45 17 47)" />
+              </g>
+            </svg>
+            <span class="seal-text">UNSEAL</span>
+          </span>
+        </button>
+        <p class="seal-hint">Click the wax seal to open</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN EXPERIENCE -->
+  <main id="mainContent" class="main-content is-locked">
+    <!-- Top Dossier Masthead -->
+    <header class="masthead">
+      <div class="container masthead-inner">
+        <span class="mono-tag">ARCHIVE // ANAMTA'S BIRTHDAY EDITION</span>
+        <nav class="masthead-nav" aria-label="Section navigation">
+          <a href="#aliases">The Aliases</a>
+          <a href="#sunflower-field">Sunflower Wishes</a>
+          <a href="#cake-ceremony">The Cake</a>
+          <a href="#decree">Official Decree</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-stamps">
+            <span class="stamp-badge stamp-crimson">AKA: MS. HITLER</span>
+            <span class="stamp-badge stamp-olive">CODENAME: REHMAN DAKAIT</span>
+          </div>
+
+          <h1 class="hero-title">
+            Happy Birthday, <span class="hero-name">Anamta</span>
+          </h1>
+
+          <p class="hero-lead">
+            Half ruthless commander, half <em>Dhurandar</em>-level outlaw, and
+            one hundred percent golden-hour sunflower energy. Today the
+            dossier is declassified — and the whole day belongs to you.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#sunflower-field" class="btn btn-primary" id="heroBloomBtn">
+              Bloom Your Sunflowers
+            </a>
+            <a href="#cake-ceremony" class="btn btn-secondary" id="heroCakeBtn">
+              Light the Cake
+            </a>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="stat-item">
+              <dt>Authority Level</dt>
+              <dd>Ms. Hitler (10/10)</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Dhurandar Aura</dt>
+              <dd>Rehman Dakait</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Kryptonite</dt>
+              <dd>Sunflowers</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="polaroid-frame">
+            <img
+              src="assets/sunflower-dossier.jpg"
+              alt="Vintage botanical illustration of golden sunflowers blooming out of a wax-sealed dossier"
+              class="hero-img"
+            />
+            <figcaption class="polaroid-caption">
+              <span class="mono-tag">EXHIBIT A</span>
+              <span>Field notes: Even the toughest boss softens for sunflowers.</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ACT 2: THE ALIASES DOSSIER -->
+    <section id="aliases" class="section aliases-section">
+      <div class="container">
+        <header class="section-header">
+          <span class="mono-tag">SECTION 01 // KNOWN IDENTITIES</span>
+          <h2 class="section-title">The Many Faces of Anamta</h2>
+          <p class="section-desc">
+            Select a classified file below to inspect the official intelligence report.
+          </p>
+        </header>
+
+        <div class="dossier-tabs" role="tablist" aria-label="Anamta's aliases">
+          <button
+            id="tabHitler"
+            class="dossier-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panelHitler"
+            data-target="panelHitler"
+          >
+            <span class="tab-code">FILE 01</span>
+            <span class="tab-name">Ms. Hitler</span>
+          </button>
+          <button
+            id="tabDakait"
+            class="dossier-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelDakait"
+            data-target="panelDakait"
+          >
+            <span class="tab-code">FILE 02</span>
+            <span class="tab-name">Rehman Dakait</span>
+          </button>
+          <button
+            id="tabSunflower"
+            class="dossier-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelSunflower"
+            data-target="panelSunflower"
+          >
+            <span class="tab-code">FILE 03</span>
+            <span class="tab-name">The Sunflower Soul</span>
+          </button>
+        </div>
+
+        <div class="dossier-panels">
+          <article id="panelHitler" class="dossier-panel is-active" role="tabpanel" aria-labelledby="tabHitler">
+            <div class="panel-header">
+              <div>
+                <span class="stamp-badge stamp-crimson">STRICTNESS: MAXIMUM</span>
+                <h3>Alias: Ms. Hitler</h3>
+              </div>
+              <span class="mono-tag">THREAT LEVEL: ICONIC</span>
+            </div>
+            <p class="panel-body">
+              Zero patience for excuses, razor-sharp standards, and a single look
+              that can bring an entire room to attention. You run a tight ship,
+              keep everyone in line, and somehow still make it hilarious. Behind
+              all that "don't test me" energy is the fiercest, most loyal friend
+              anyone could ask for.
+            </p>
+            <div class="panel-meters">
+              <div class="meter-row">
+                <span>Discipline &amp; Standards</span>
+                <div class="meter-bar"><div class="meter-fill" style="width: 98%"></div></div>
+              </div>
+              <div class="meter-row">
+                <span>Secret Soft Heart</span>
+                <div class="meter-bar"><div class="meter-fill meter-gold" style="width: 100%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article id="panelDakait" class="dossier-panel" role="tabpanel" aria-labelledby="tabDakait" hidden>
+            <div class="panel-header">
+              <div>
+                <span class="stamp-badge stamp-olive">DHURANDAR EDITION</span>
+                <h3>Codename: Rehman Dakait</h3>
+              </div>
+              <span class="mono-tag">AURA: UNMATCHED</span>
+            </div>
+            <p class="panel-body">
+              Straight out of <em>Dhurandar</em> — walks in with unstoppable main-character
+              presence, commands respect without saying a word, and pulls off every
+              bold move like a legend. What does Rehman Dakait steal? Every
+              spotlight, all the best snacks, and the hearts of everyone lucky
+              enough to be in her crew.
+            </p>
+            <div class="panel-meters">
+              <div class="meter-row">
+                <span>Main-Character Swagger</span>
+                <div class="meter-bar"><div class="meter-fill" style="width: 100%"></div></div>
+              </div>
+              <div class="meter-row">
+                <span>Snack &amp; Spotlight Theft</span>
+                <div class="meter-bar"><div class="meter-fill meter-gold" style="width: 95%"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <article id="panelSunflower" class="dossier-panel" role="tabpanel" aria-labelledby="tabSunflower" hidden>
+            <div class="panel-header">
+              <div>
+                <span class="stamp-badge stamp-gold">VERIFIED WEAKNESS</span>
+                <h3>True Form: Sunflower Lover</h3>
+              </div>
+              <span class="mono-tag">RADIANCE: 100%</span>
+            </div>
+            <p class="panel-body">
+              For all the fearless boss energy of Ms. Hitler and Rehman Dakait,
+              one bright sunflower is all it takes to bring out your warmest
+              smile. Just like sunflowers, you stand tall, face the light, and
+              bring unmistakable warmth to every single person in your orbit.
+            </p>
+            <div class="panel-meters">
+              <div class="meter-row">
+                <span>Warmth &amp; Sunshine</span>
+                <div class="meter-bar"><div class="meter-fill meter-gold" style="width: 100%"></div></div>
+              </div>
+              <div class="meter-row">
+                <span>Smile Triggered by Sunflowers</span>
+                <div class="meter-bar"><div class="meter-fill" style="width: 100%"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: INTERACTIVE SUNFLOWER WISH GARDEN -->
+    <section id="sunflower-field" class="section garden-section">
+      <div class="container">
+        <header class="section-header">
+          <span class="mono-tag">SECTION 02 // BOTANICAL WISHES</span>
+          <h2 class="section-title">Bloom Your Birthday Garden</h2>
+          <p class="section-desc">
+            Tap each sunflower to make it bloom and unlock a birthday wish.
+            Bloom all 7 to reveal the secret Dhurandar finale.
+          </p>
+        </header>
+
+        <div class="garden-status">
+          <span id="bloomCounter" class="mono-tag">0 / 7 SUNFLOWERS BLOOMED</span>
+          <button id="bloomAllBtn" class="btn btn-text" type="button">Bloom All at Once</button>
+        </div>
+
+        <div id="sunflowerGarden" class="sunflower-garden" aria-label="Interactive sunflower garden">
+          <!-- Populated cleanly by script.js -->
+        </div>
+
+        <div id="wishDisplay" class="wish-display" aria-live="polite">
+          <span class="wish-tag mono-tag">SELECT A SUNFLOWER ABOVE</span>
+          <p id="wishText" class="wish-text">
+            Each sunflower holds a wish, a compliment, or a reminder of why you're iconic.
+          </p>
+        </div>
+
+        <div id="secretFinale" class="secret-finale" hidden>
+          <span class="stamp-badge stamp-gold">ALL 7 BLOOMED • BONUS UNLOCKED</span>
+          <h3>The Rehman Dakait × Sunflower Pact</h3>
+          <p>
+            May this year bring you bouquets of fresh sunflowers, zero annoying
+            people testing Ms. Hitler's patience, and victories as legendary as
+            Rehman Dakait himself. Happy Birthday, Anamta!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: INTERACTIVE BIRTHDAY CAKE CEREMONY -->
+    <section id="cake-ceremony" class="section cake-section">
+      <div class="container cake-grid">
+        <div class="cake-stage">
+          <div class="cake-frame">
+            <img
+              src="assets/sunflower-cake.jpg"
+              alt="Artisanal buttercream birthday cake decorated with golden sunflowers and a candle"
+              class="cake-img"
+            />
+            <!-- Animated Flame Overlay aligned over the candle -->
+            <div id="candleFlame" class="candle-flame is-lit" aria-hidden="true">
+              <div class="flame-outer"></div>
+              <div class="flame-inner"></div>
+              <div class="flame-glow"></div>
+            </div>
+            <div id="candleSmoke" class="candle-smoke" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="cake-copy">
+          <span class="mono-tag">SECTION 03 // MAKE A WISH</span>
+          <h2 class="section-title">Blow Out the Candle</h2>
+          <p id="cakeStatusText" class="cake-desc">
+            Close your eyes, make a wish worthy of Rehman Dakait, and blow out
+            your sunflower birthday candle.
+          </p>
+
+          <div class="cake-controls">
+            <button id="blowCandleBtn" class="btn btn-primary" type="button">
+              Make a Wish &amp; Blow Out Candle
+            </button>
+            <button id="relightCandleBtn" class="btn btn-secondary" type="button" hidden>
+              Relight Candle
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: OFFICIAL BIRTHDAY DECREE -->
+    <section id="decree" class="section decree-section">
+      <div class="container">
+        <div class="decree-paper">
+          <div class="decree-top">
+            <span class="mono-tag">OFFICIAL BIRTHDAY DECREE</span>
+            <span class="mono-tag">TO: ANAMTA</span>
+          </div>
+
+          <h2 class="decree-heading">A Note for the Birthday Queen</h2>
+
+          <div class="decree-letter">
+            <p>Dear Anamta,</p>
+            <p>
+              Whether you're in full <strong>Ms. Hitler</strong> mode keeping
+              everyone in check or channeling <strong>Rehman Dakait</strong>
+              with your unstoppable <em>Dhurandar</em> aura, life is infinitely
+              more fun with you around.
+            </p>
+            <p>
+              Never lose that bold spark, that infectious laugh, or your love
+              for bright sunflowers. Here's to another year of conquering
+              everything you touch, surrounded by sunshine and people who adore
+              you.
+            </p>
+            <p class="letter-sign">
+              Happy Birthday, Anamta!<br />
+              <span>— With love &amp; respect for the Boss</span>
+            </p>
+          </div>
+
+          <div class="decree-footer">
+            <button id="approveDecreeBtn" class="btn btn-stamp" type="button">
+              Stamp: Officially Celebrated
+            </button>
+            <div id="decreeStampMark" class="decree-stamp-mark" aria-live="polite" hidden>
+              <span>APPROVED</span>
+              <small>ANAMTA'S DAY</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="mono-tag">OPERATION SUNFLOWER // BUILT FOR ANAMTA</span>
+        <span>May your year bloom brighter than a field of sunflowers.</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
