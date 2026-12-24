@@ -1,27 +1,25 @@
 /* ==========================================================================
-   Operation Sunflower — Interactive Birthday Experience
+   Anamta's Sunflower Birthday — Cute Shared Interactions & Animations
    ========================================================================== */
 
 (() => {
   'use strict';
 
-  // --- Audio Synthesizer (Web Audio API, no external files required) ---
+  // --- Audio Chimes (Web Audio API, persisted across pages) ---
   let audioCtx = null;
-  let soundEnabled = true;
+  let soundEnabled = localStorage.getItem('anamta_sound_on') !== 'false';
 
   function ensureAudio() {
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) {
-        audioCtx = new AudioContextClass();
-      }
+      if (AudioContextClass) audioCtx = new AudioContextClass();
     }
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume().catch(() => {});
     }
   }
 
-  function playTone(freq, duration = 0.25, delay = 0, type = 'sine', gainPeak = 0.08) {
+  function playTone(freq, duration = 0.25, delay = 0, type = 'sine', gainPeak = 0.06) {
     if (!soundEnabled) return;
     ensureAudio();
     if (!audioCtx) return;
@@ -29,7 +27,6 @@
     const now = audioCtx.currentTime + delay;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
 
@@ -43,43 +40,43 @@
     osc.stop(now + duration + 0.02);
   }
 
-  function playUnsealChime() {
-    playTone(523.25, 0.35, 0, 'triangle', 0.07);
-    playTone(659.25, 0.35, 0.09, 'triangle', 0.07);
-    playTone(783.99, 0.55, 0.18, 'triangle', 0.08);
-    playTone(1046.5, 0.7, 0.28, 'sine', 0.07);
+  function playSparkleChime() {
+    playTone(587.33, 0.28, 0, 'triangle', 0.06);
+    playTone(783.99, 0.32, 0.08, 'triangle', 0.06);
+    playTone(1046.5, 0.45, 0.16, 'sine', 0.06);
   }
 
-  function playBloomChime(index) {
-    const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 1046.5];
-    playTone(scale[index % scale.length], 0.32, 0, 'sine', 0.06);
+  function playBloomNote(idx) {
+    const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77, 1046.5];
+    playTone(notes[idx % notes.length], 0.3, 0, 'sine', 0.055);
   }
 
-  function playCelebrationFanfare() {
-    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-    notes.forEach((n, i) => playTone(n, 0.45, i * 0.08, 'triangle', 0.07));
+  function playFanfare() {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) =>
+      playTone(n, 0.42, i * 0.08, 'triangle', 0.065)
+    );
   }
 
-  function playStampThud() {
-    playTone(110, 0.16, 0, 'triangle', 0.12);
-    playTone(75, 0.2, 0.02, 'sine', 0.1);
-  }
-
-  const soundToggle = document.getElementById('soundToggle');
-  if (soundToggle) {
-    soundToggle.addEventListener('click', () => {
+  const soundBtn = document.getElementById('soundToggle');
+  if (soundBtn) {
+    const updateSoundUI = () => {
+      soundBtn.setAttribute('aria-pressed', String(soundEnabled));
+      soundBtn.textContent = soundEnabled ? '♪ Chimes On' : '♪ Muted';
+    };
+    updateSoundUI();
+    soundBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
-      soundToggle.setAttribute('aria-pressed', String(soundEnabled));
-      soundToggle.querySelector('.sound-label').textContent = soundEnabled ? 'Chimes On' : 'Muted';
-      if (soundEnabled) playTone(659.25, 0.2, 0, 'sine', 0.05);
+      localStorage.setItem('anamta_sound_on', String(soundEnabled));
+      updateSoundUI();
+      if (soundEnabled) playTone(783.99, 0.22, 0, 'sine', 0.05);
     });
   }
 
-  // --- Canvas Sunflower Petals & Confetti System ---
-  const canvas = document.getElementById('petalCanvas');
+  // --- Cute Canvas Particles (Floating Petals, Sparkles, Hearts, Confetti) ---
+  const canvas = document.getElementById('fxCanvas');
   const ctx = canvas ? canvas.getContext('2d') : null;
   const particles = [];
-  let animFrameId = null;
+  let animId = null;
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -89,54 +86,77 @@
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
 
-  function spawnPetals(count = 28) {
+  function spawnPetals(count = 16) {
     if (!canvas) return;
-    const colors = ['#EAB308', '#FACC15', '#D97706', '#FDE047', '#CA8A04'];
+    const colors = ['#FBBF24', '#F59E0B', '#FDE047', '#FCD34D'];
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 140,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: 1.4 + Math.random() * 2.1,
-        size: 7 + Math.random() * 8,
+        y: -15 - Math.random() * 120,
+        vx: (Math.random() - 0.5) * 1.1,
+        vy: 1.1 + Math.random() * 1.6,
+        size: 6 + Math.random() * 7,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.07,
+        spin: (Math.random() - 0.5) * 0.06,
         color: colors[Math.floor(Math.random() * colors.length)],
         life: 1,
-        decay: 0.0022 + Math.random() * 0.0018,
+        decay: 0.0024 + Math.random() * 0.0018,
         kind: 'petal',
       });
     }
-    startParticleLoop();
+    startLoop();
   }
 
-  function spawnConfettiBurst(count = 65) {
+  function spawnCelebration(count = 65, includeHearts = false) {
     if (!canvas) return;
-    const colors = ['#EAB308', '#A8201A', '#4B5E26', '#FDE047', '#1E1914'];
+    const colors = ['#FBBF24', '#E76F51', '#588157', '#F4A29E', '#FDE047'];
     const cx = canvas.width * 0.5;
-    const cy = canvas.height * 0.48;
+    const cy = canvas.height * 0.45;
     for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 3 + Math.random() * 7;
+      const a = Math.random() * Math.PI * 2;
+      const sp = 2.5 + Math.random() * 6.5;
       particles.push({
         x: cx,
         y: cy,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 2.6,
         size: 6 + Math.random() * 6,
         angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 0.18,
+        spin: (Math.random() - 0.5) * 0.16,
         color: colors[Math.floor(Math.random() * colors.length)],
         life: 1,
-        decay: 0.007 + Math.random() * 0.006,
-        kind: 'confetti',
+        decay: 0.007 + Math.random() * 0.005,
+        kind: includeHearts && i % 3 === 0 ? 'heart' : 'confetti',
       });
     }
-    startParticleLoop();
+    startLoop();
   }
 
-  function startParticleLoop() {
-    if (animFrameId || !ctx) return;
+  function spawnClickSparkles(x, y) {
+    if (!canvas) return;
+    const colors = ['#FBBF24', '#F4A29E', '#FDE047'];
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI * 2 * i) / 8 + Math.random() * 0.3;
+      const sp = 1.4 + Math.random() * 2.2;
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 0.8,
+        size: 4 + Math.random() * 3,
+        angle: 0,
+        spin: 0.08,
+        color: colors[i % colors.length],
+        life: 1,
+        decay: 0.025,
+        kind: 'petal',
+      });
+    }
+    startLoop();
+  }
+
+  function startLoop() {
+    if (animId || !ctx) return;
     function tick() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = particles.length - 1; i >= 0; i--) {
@@ -144,11 +164,11 @@
         p.x += p.vx;
         p.y += p.vy;
         p.angle += p.spin;
-        if (p.kind === 'confetti') {
-          p.vy += 0.14;
+        if (p.kind === 'confetti' || p.kind === 'heart') {
+          p.vy += 0.12;
           p.vx *= 0.99;
         } else {
-          p.vx += Math.sin(p.y * 0.02) * 0.03;
+          p.vx += Math.sin(p.y * 0.02) * 0.025;
         }
         p.life -= p.decay;
 
@@ -165,109 +185,106 @@
 
         if (p.kind === 'petal') {
           ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.48, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === 'heart') {
+          const s = p.size * 0.7;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.35);
+          ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.4, s * 0.6, 0, s * 1.4);
+          ctx.bezierCurveTo(s * 1.4, s * 0.6, s, -s * 0.5, 0, s * 0.35);
           ctx.fill();
         } else {
           ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
         }
         ctx.restore();
       }
-
       if (particles.length > 0) {
-        animFrameId = requestAnimationFrame(tick);
+        animId = requestAnimationFrame(tick);
       } else {
-        animFrameId = null;
+        animId = null;
       }
     }
-    animFrameId = requestAnimationFrame(tick);
+    animId = requestAnimationFrame(tick);
   }
 
-  // --- Act 1: Dossier Gate ---
-  const dossierGate = document.getElementById('dossierGate');
-  const mainContent = document.getElementById('mainContent');
-  const unsealBtn = document.getElementById('unsealBtn');
+  // Gentle welcome petals on every page
+  spawnPetals(12);
 
-  if (unsealBtn && dossierGate && mainContent) {
-    unsealBtn.addEventListener('click', () => {
-      dossierGate.classList.add('is-unsealed');
-      mainContent.classList.remove('is-locked');
-      playUnsealChime();
-      spawnPetals(36);
+  // Cute sparkle on interactive button clicks
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('button, .btn');
+    if (target) {
+      spawnClickSparkles(e.clientX, e.clientY);
+    }
+  });
+
+  // --- Page 1: Home / Welcome ---
+  const showerBtn = document.getElementById('sunflowerShowerBtn');
+  if (showerBtn) {
+    showerBtn.addEventListener('click', () => {
+      playSparkleChime();
+      spawnPetals(32);
     });
   }
 
-  // --- Act 2: Alias Dossier Tabs ---
-  const tabs = document.querySelectorAll('.dossier-tab');
-  const panels = document.querySelectorAll('.dossier-panel');
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const targetId = tab.getAttribute('data-target');
-      tabs.forEach((t) => {
-        t.classList.remove('is-active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      panels.forEach((p) => {
-        p.classList.remove('is-active');
-        p.hidden = true;
-      });
-
-      tab.classList.add('is-active');
-      tab.setAttribute('aria-selected', 'true');
-      const targetPanel = document.getElementById(targetId);
-      if (targetPanel) {
-        targetPanel.hidden = false;
-        targetPanel.classList.add('is-active');
-      }
-      playTone(587.33, 0.16, 0, 'sine', 0.04);
+  // --- Page 2: Nicknames Secret Notes ---
+  document.querySelectorAll('.card-secret-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-secret');
+      const note = document.getElementById(targetId);
+      if (!note) return;
+      const isHidden = note.hidden;
+      note.hidden = !isHidden;
+      btn.textContent = isHidden ? 'Hide Little Note' : 'Peek Little Note';
+      if (isHidden) playSparkleChime();
     });
   });
 
-  // --- Act 3: Interactive 7-Sunflower Wish Garden ---
-  const wishes = [
-    {
-      tag: 'WISH 01 // SUNFLOWER ENERGY',
-      text: 'May your year be as bright, bold, and effortlessly radiant as a field of sunflowers at golden hour.',
-    },
-    {
-      tag: 'WISH 02 // MS. HITLER PROTOCOL',
-      text: 'May nobody dare test Ms. Hitler’s patience this year — and may your coffee always be the exact right temperature.',
-    },
-    {
-      tag: 'WISH 03 // REHMAN DAKAIT AURA',
-      text: 'Walk into every room this year with pure unstoppable confidence. Rehman Dakait doesn’t ask for the spotlight — she owns it.',
-    },
-    {
-      tag: 'WISH 04 // UNSTOPPABLE WINS',
-      text: 'Here’s to every goal you’ve been quietly plotting. May you conquer every single one with style and zero stress.',
-    },
-    {
-      tag: 'WISH 05 // LOYALTY & LAUGHTER',
-      text: 'Thank you for being the kind of friend who keeps everyone grounded, protected, and laughing until their ribs hurt.',
-    },
-    {
-      tag: 'WISH 06 // MAIN CHARACTER MOMENTS',
-      text: 'May every trip, every celebration, and every ordinary Tuesday feel like a scene worth replaying.',
-    },
-    {
-      tag: 'WISH 07 // PURE HAPPINESS',
-      text: 'Above all, Anamta, may you always be surrounded by warmth, genuine love, and fresh sunflowers.',
-    },
-  ];
-
+  // --- Page 3: Sunflower Wish Garden ---
   const gardenEl = document.getElementById('sunflowerGarden');
-  const bloomCounter = document.getElementById('bloomCounter');
-  const wishDisplay = document.getElementById('wishDisplay');
-  const wishText = document.getElementById('wishText');
-  const bloomAllBtn = document.getElementById('bloomAllBtn');
-  const secretFinale = document.getElementById('secretFinale');
+  if (gardenEl) {
+    const wishes = [
+      {
+        title: 'Sunflower Wish #1',
+        text: 'May your year be as bright, sunny, and radiant as a whole field of sunflowers.',
+      },
+      {
+        title: 'Sunflower Wish #2 (Ms. Hitler Edition)',
+        text: 'May nobody test Ms. Hitler’s patience this year — and may your coffee always be perfect.',
+      },
+      {
+        title: 'Sunflower Wish #3 (Rehman Dakait Edition)',
+        text: 'Walk into every room with unstoppable Rehman Dakait confidence — you own the spotlight.',
+      },
+      {
+        title: 'Sunflower Wish #4',
+        text: 'Here’s to every big dream you’re chasing. May every single one bloom effortlessly for you.',
+      },
+      {
+        title: 'Sunflower Wish #5',
+        text: 'Thank you for being the most loyal, hilarious, and wonderful friend anyone could ask for.',
+      },
+      {
+        title: 'Sunflower Wish #6',
+        text: 'May every ordinary day bring you at least one reason to smile wide and laugh out loud.',
+      },
+      {
+        title: 'Sunflower Wish #7',
+        text: 'Above all, Anamta, may you always feel deeply loved, celebrated, and surrounded by sunshine.',
+      },
+    ];
 
-  const bloomedSet = new Set();
+    const bloomCounter = document.getElementById('bloomCounter');
+    const wishTitle = document.getElementById('wishTitle');
+    const wishText = document.getElementById('wishText');
+    const bloomAllBtn = document.getElementById('bloomAllBtn');
+    const bonusBox = document.getElementById('bonusSunflowerBox');
+    const bloomed = new Set();
 
-  function createSunflowerSVG() {
-    return `
-      <svg class="flower-svg" viewBox="0 0 64 64" aria-hidden="true">
-        <g fill="#EAB308">
+    const flowerSVG = `
+      <svg class="sunflower-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="#FBBF24">
           <ellipse cx="32" cy="11" rx="5" ry="10" />
           <ellipse cx="32" cy="53" rx="5" ry="10" />
           <ellipse cx="11" cy="32" rx="10" ry="5" />
@@ -277,7 +294,7 @@
           <ellipse cx="47" cy="17" rx="5" ry="10" transform="rotate(45 47 17)" />
           <ellipse cx="17" cy="47" rx="5" ry="10" transform="rotate(45 17 47)" />
         </g>
-        <g fill="#FACC15" opacity="0.9">
+        <g fill="#FDE047">
           <ellipse cx="32" cy="13" rx="3.5" ry="8" transform="rotate(22.5 32 32)" />
           <ellipse cx="32" cy="13" rx="3.5" ry="8" transform="rotate(67.5 32 32)" />
           <ellipse cx="32" cy="13" rx="3.5" ry="8" transform="rotate(112.5 32 32)" />
@@ -287,118 +304,109 @@
           <ellipse cx="32" cy="13" rx="3.5" ry="8" transform="rotate(292.5 32 32)" />
           <ellipse cx="32" cy="13" rx="3.5" ry="8" transform="rotate(337.5 32 32)" />
         </g>
-        <circle cx="32" cy="32" r="12" fill="#4A2C11" />
-        <circle cx="32" cy="32" r="8.5" fill="#6B4220" />
+        <circle cx="32" cy="32" r="12" fill="#5C3A21" />
+        <circle cx="28" cy="30" r="1.6" fill="#FFFDF6" />
+        <circle cx="36" cy="30" r="1.6" fill="#FFFDF6" />
+        <path d="M29 35 Q32 38 35 35" stroke="#FFFDF6" stroke-width="1.6" fill="none" stroke-linecap="round" />
       </svg>
     `;
-  }
 
-  function updateGardenStatus() {
-    if (bloomCounter) {
-      bloomCounter.textContent = `${bloomedSet.size} / ${wishes.length} SUNFLOWERS BLOOMED`;
-    }
-    if (bloomedSet.size === wishes.length && secretFinale && secretFinale.hidden) {
-      secretFinale.hidden = false;
-      playCelebrationFanfare();
-      spawnPetals(24);
-    }
-  }
+    const refreshStatus = () => {
+      if (bloomCounter) bloomCounter.textContent = `${bloomed.size} of ${wishes.length} bloomed`;
+      if (bloomed.size === wishes.length && bonusBox && bonusBox.hidden) {
+        bonusBox.hidden = false;
+        playFanfare();
+        spawnCelebration(55, true);
+      }
+    };
 
-  if (gardenEl) {
-    wishes.forEach((wish, index) => {
+    wishes.forEach((wish, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.id = `sunflower-${index + 1}`;
-      btn.className = 'sunflower-btn';
-      btn.setAttribute('aria-label', `Bloom sunflower ${index + 1}`);
-      btn.innerHTML = `${createSunflowerSVG()}<span class="flower-num">NO. 0${index + 1}</span>`;
+      btn.id = `sunflower-${i + 1}`;
+      btn.className = 'sunflower-tile';
+      btn.setAttribute('aria-label', `Bloom sunflower ${i + 1}`);
+      btn.innerHTML = `${flowerSVG}<span class="tile-label">Flower ${i + 1}</span>`;
 
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.sunflower-btn').forEach((b) => b.classList.remove('is-selected'));
-        btn.classList.add('is-bloomed', 'is-selected');
-        bloomedSet.add(index);
-
-        if (wishDisplay && wishText) {
-          wishDisplay.querySelector('.wish-tag').textContent = wish.tag;
-          wishText.textContent = wish.text;
-        }
-        playBloomChime(index);
-        updateGardenStatus();
+        document.querySelectorAll('.sunflower-tile').forEach((t) => t.classList.remove('is-active'));
+        btn.classList.add('is-bloomed', 'is-active');
+        bloomed.add(i);
+        if (wishTitle) wishTitle.textContent = wish.title;
+        if (wishText) wishText.textContent = wish.text;
+        playBloomNote(i);
+        refreshStatus();
       });
 
       gardenEl.appendChild(btn);
     });
-  }
 
-  if (bloomAllBtn) {
-    bloomAllBtn.addEventListener('click', () => {
-      const buttons = document.querySelectorAll('.sunflower-btn');
-      buttons.forEach((btn, idx) => {
-        btn.classList.add('is-bloomed');
-        bloomedSet.add(idx);
+    if (bloomAllBtn) {
+      bloomAllBtn.addEventListener('click', () => {
+        document.querySelectorAll('.sunflower-tile').forEach((t, i) => {
+          t.classList.add('is-bloomed');
+          bloomed.add(i);
+        });
+        if (wishTitle) wishTitle.textContent = wishes[wishes.length - 1].title;
+        if (wishText) wishText.textContent = wishes[wishes.length - 1].text;
+        refreshStatus();
       });
-      if (wishDisplay && wishText) {
-        wishDisplay.querySelector('.wish-tag').textContent = wishes[wishes.length - 1].tag;
-        wishText.textContent = wishes[wishes.length - 1].text;
-      }
-      updateGardenStatus();
-    });
+    }
   }
 
-  // --- Act 4: Interactive Birthday Cake Ceremony ---
+  // --- Page 4: Birthday Cake ---
   const cakeImg = document.getElementById('cakeImg');
   const candleFlame = document.getElementById('candleFlame');
   const candleSmoke = document.getElementById('candleSmoke');
-  const blowCandleBtn = document.getElementById('blowCandleBtn');
-  const relightCandleBtn = document.getElementById('relightCandleBtn');
-  const cakeStatusText = document.getElementById('cakeStatusText');
+  const blowBtn = document.getElementById('blowCandleBtn');
+  const relightBtn = document.getElementById('relightCandleBtn');
+  const cakeStatus = document.getElementById('cakeStatusText');
 
-  const LIT_CAKE_SRC = 'assets/sunflower-cake.jpg';
-  const UNLIT_CAKE_SRC = 'assets/sunflower-cake-unlit.jpg';
-  const preloadUnlit = new Image();
-  preloadUnlit.src = UNLIT_CAKE_SRC;
+  if (cakeImg && blowBtn && relightBtn && candleFlame && candleSmoke && cakeStatus) {
+    const LIT_SRC = 'assets/sunflower-cake.jpg';
+    const UNLIT_SRC = 'assets/sunflower-cake-unlit.jpg';
+    const preloader = new Image();
+    preloader.src = UNLIT_SRC;
 
-  if (blowCandleBtn && relightCandleBtn && candleFlame && candleSmoke && cakeStatusText) {
-    blowCandleBtn.addEventListener('click', () => {
+    blowBtn.addEventListener('click', () => {
       candleFlame.classList.remove('is-lit');
-      if (cakeImg) cakeImg.src = UNLIT_CAKE_SRC;
+      cakeImg.src = UNLIT_SRC;
       candleSmoke.classList.remove('is-puffing');
-      void candleSmoke.offsetWidth; // trigger reflow for animation replay
+      void candleSmoke.offsetWidth;
       candleSmoke.classList.add('is-puffing');
 
-      cakeStatusText.textContent =
-        'Wish made! Happy Birthday, Anamta — may every sunflower wish come true!';
-      blowCandleBtn.hidden = true;
-      relightCandleBtn.hidden = false;
+      cakeStatus.textContent =
+        'Yay! Wish made! Happy Birthday, Anamta — may every single wish come true!';
+      blowBtn.hidden = true;
+      relightBtn.hidden = false;
 
-      playCelebrationFanfare();
-      spawnConfettiBurst(75);
-      spawnPetals(20);
+      playFanfare();
+      spawnCelebration(75, true);
     });
 
-    relightCandleBtn.addEventListener('click', () => {
-      if (cakeImg) cakeImg.src = LIT_CAKE_SRC;
+    relightBtn.addEventListener('click', () => {
+      cakeImg.src = LIT_SRC;
       candleFlame.classList.add('is-lit');
       candleSmoke.classList.remove('is-puffing');
-      cakeStatusText.textContent =
+      cakeStatus.textContent =
         'Candle relit! Go ahead and make another wish, Rehman Dakait.';
-      relightCandleBtn.hidden = true;
-      blowCandleBtn.hidden = false;
-      playTone(659.25, 0.25, 0, 'sine', 0.05);
+      relightBtn.hidden = true;
+      blowBtn.hidden = false;
+      playTone(659.25, 0.22, 0, 'sine', 0.05);
     });
   }
 
-  // --- Act 5: Official Birthday Decree Stamp ---
-  const approveDecreeBtn = document.getElementById('approveDecreeBtn');
-  const decreeStampMark = document.getElementById('decreeStampMark');
-
-  if (approveDecreeBtn && decreeStampMark) {
-    approveDecreeBtn.addEventListener('click', () => {
-      decreeStampMark.hidden = false;
-      approveDecreeBtn.textContent = 'Officially Celebrated ✓';
-      approveDecreeBtn.disabled = true;
-      playStampThud();
-      spawnConfettiBurst(45);
+  // --- Page 5: Letter from Ulfat ---
+  const sendHugBtn = document.getElementById('sendHugBtn');
+  const hugStatus = document.getElementById('hugStatus');
+  if (sendHugBtn && hugStatus) {
+    sendHugBtn.addEventListener('click', () => {
+      hugStatus.hidden = false;
+      sendHugBtn.textContent = 'Hug Sent to Ulfat!';
+      sendHugBtn.disabled = true;
+      playFanfare();
+      spawnCelebration(60, true);
+      spawnPetals(24);
     });
   }
 })();

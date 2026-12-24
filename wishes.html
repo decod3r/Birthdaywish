@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunflower Wishes — Happy Birthday, Anamta</title>
+  <meta name="description" content="Tap the cute sunflowers to bloom birthday wishes for Anamta." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%235C3A21'/%3E%3Cg fill='%23FBBF24'%3E%3Cellipse cx='32' cy='10' rx='5' ry='10'/%3E%3Cellipse cx='32' cy='54' rx='5' ry='10'/%3E%3Cellipse cx='10' cy='32' rx='10' ry='5'/%3E%3Cellipse cx='54' cy='32' rx='10' ry='5'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="top-nav-wrap">
+    <div class="container top-nav">
+      <a href="index.html" class="brand-pill">
+        <span class="swaying-flower" aria-hidden="true">🌻</span>
+        <span>For Anamta</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Birthday pages">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="nicknames.html" class="nav-link">Nicknames</a>
+        <a href="wishes.html" class="nav-link is-active">Wishes</a>
+        <a href="cake.html" class="nav-link">Cake</a>
+        <a href="letter.html" class="nav-link">Note</a>
+      </nav>
+
+      <button id="soundToggle" class="sound-btn" type="button" aria-pressed="true">
+        ♪ Chimes On
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <header class="page-header">
+        <span class="hand-note">Chapter 2 • Your Sunflower Meadow</span>
+        <h1 class="page-title">Bloom Your <em>Birthday Wishes</em></h1>
+        <p class="page-subtitle">
+          Tap each little sunflower to wake it up and read a wish from Ulfat.
+          Bloom all 7 for a sweet surprise!
+        </p>
+      </header>
+
+      <div class="meadow-controls">
+        <span id="bloomCounter" class="bloom-badge">0 of 7 bloomed</span>
+        <button id="bloomAllBtn" class="btn btn-soft" type="button">
+          Bloom All Sunflowers 🌻
+        </button>
+      </div>
+
+      <div id="sunflowerGarden" class="meadow-grid" aria-label="Interactive sunflower meadow">
+        <!-- Populated by script.js -->
+      </div>
+
+      <div class="wish-bubble" aria-live="polite">
+        <p id="wishTitle" class="wish-bubble-title">Tap any flower above!</p>
+        <p id="wishText" class="wish-bubble-text">
+          Every sunflower is holding a birthday wish just for you, Anamta.
+        </p>
+      </div>
+
+      <div id="bonusSunflowerBox" class="bonus-sunflower-box" hidden>
+        <span class="hand-note">Yay! All 7 sunflowers bloomed!</span>
+        <h3>The Official Sunflower Pact 🌻</h3>
+        <p>
+          May this year bring you fresh bouquets of sunflowers, zero annoying
+          people testing Ms. Hitler’s patience, and endless wins for Rehman
+          Dakait!
+        </p>
+      </div>
+
+      <div class="page-pager">
+        <a href="nicknames.html" class="btn btn-soft">← Nicknames</a>
+        <a href="cake.html" class="btn btn-sun">Next: Birthday Cake →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cute-footer">
+    <div class="container">
+      Made with lots of sunshine by Ulfat for Anamta 🌻
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

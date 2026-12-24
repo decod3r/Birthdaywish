@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make a Wish — Happy Birthday, Anamta</title>
+  <meta name="description" content="Blow out your sunflower birthday candle, Anamta!" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%235C3A21'/%3E%3Cg fill='%23FBBF24'%3E%3Cellipse cx='32' cy='10' rx='5' ry='10'/%3E%3Cellipse cx='32' cy='54' rx='5' ry='10'/%3E%3Cellipse cx='10' cy='32' rx='10' ry='5'/%3E%3Cellipse cx='54' cy='32' rx='10' ry='5'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="top-nav-wrap">
+    <div class="container top-nav">
+      <a href="index.html" class="brand-pill">
+        <span class="swaying-flower" aria-hidden="true">🌻</span>
+        <span>For Anamta</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Birthday pages">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="nicknames.html" class="nav-link">Nicknames</a>
+        <a href="wishes.html" class="nav-link">Wishes</a>
+        <a href="cake.html" class="nav-link is-active">Cake</a>
+        <a href="letter.html" class="nav-link">Note</a>
+      </nav>
+
+      <button id="soundToggle" class="sound-btn" type="button" aria-pressed="true">
+        ♪ Chimes On
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <header class="page-header">
+        <span class="hand-note">Chapter 3 • Birthday Wish Time</span>
+        <h1 class="page-title">Make a <em>Sweet Wish</em></h1>
+      </header>
+
+      <section class="cake-card">
+        <div class="cake-photo-wrap">
+          <img
+            id="cakeImg"
+            src="assets/sunflower-cake.jpg"
+            alt="Cream buttercream birthday cake decorated with golden sunflowers"
+          />
+          <div id="candleFlame" class="candle-flame is-lit" aria-hidden="true">
+            <div class="flame-outer"></div>
+            <div class="flame-inner"></div>
+            <div class="flame-glow"></div>
+          </div>
+          <div id="candleSmoke" class="candle-smoke" aria-hidden="true"></div>
+        </div>
+
+        <div class="cake-info">
+          <span class="hand-note">Your sunflower cake is ready!</span>
+          <h2>Blow Out the Candle</h2>
+          <p id="cakeStatusText">
+            Close your eyes, make a big birthday wish, and tap the button below
+            to blow out your sunflower candle!
+          </p>
+
+          <div class="cake-btn-row">
+            <button id="blowCandleBtn" class="btn btn-sun" type="button">
+              Make a Wish &amp; Blow Out Candle ✨
+            </button>
+            <button id="relightCandleBtn" class="btn btn-soft" type="button" hidden>
+              Relight Candle 🕯️
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-pager">
+        <a href="wishes.html" class="btn btn-soft">← Sunflower Wishes</a>
+        <a href="letter.html" class="btn btn-sun">Next: A Note from Ulfat →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cute-footer">
+    <div class="container">
+      Made with lots of sunshine by Ulfat for Anamta 🌻
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

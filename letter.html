@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Note from Ulfat — Happy Birthday, Anamta</title>
+  <meta name="description" content="A heartfelt birthday note from Ulfat to Anamta." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%235C3A21'/%3E%3Cg fill='%23FBBF24'%3E%3Cellipse cx='32' cy='10' rx='5' ry='10'/%3E%3Cellipse cx='32' cy='54' rx='5' ry='10'/%3E%3Cellipse cx='10' cy='32' rx='10' ry='5'/%3E%3Cellipse cx='54' cy='32' rx='10' ry='5'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="top-nav-wrap">
+    <div class="container top-nav">
+      <a href="index.html" class="brand-pill">
+        <span class="swaying-flower" aria-hidden="true">🌻</span>
+        <span>For Anamta</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Birthday pages">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="nicknames.html" class="nav-link">Nicknames</a>
+        <a href="wishes.html" class="nav-link">Wishes</a>
+        <a href="cake.html" class="nav-link">Cake</a>
+        <a href="letter.html" class="nav-link is-active">Note</a>
+      </nav>
+
+      <button id="soundToggle" class="sound-btn" type="button" aria-pressed="true">
+        ♪ Chimes On
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <header class="page-header">
+        <span class="hand-note">Final Chapter • Just for You</span>
+        <h1 class="page-title">A Little <em>Birthday Note</em></h1>
+      </header>
+
+      <article class="letter-sheet">
+        <span class="washi-tape tape-tl" aria-hidden="true"></span>
+        <span class="washi-tape tape-tr" aria-hidden="true"></span>
+
+        <h2>Dear Anamta,</h2>
+
+        <div class="letter-body">
+          <p>
+            Whether you’re in full <strong>Ms. Hitler</strong> mode keeping
+            everyone in line or channeling <strong>Rehman Dakait</strong> with
+            your unstoppable confidence, life is genuinely so much brighter and
+            funnier with you around.
+          </p>
+          <p>
+            Never lose that bold spark, your contagious laugh, or your love for
+            bright yellow sunflowers. I hope this year brings you endless
+            reasons to smile, big wins, and people who appreciate you as much
+            as I do.
+          </p>
+          <p class="letter-signature">
+            Happy Birthday, Anamta!<br />
+            With lots of love, Ulfat 🌻♡
+          </p>
+        </div>
+
+        <div class="hug-bar">
+          <button id="sendHugBtn" class="btn btn-blush" type="button">
+            Send a Birthday Hug Back ♡
+          </button>
+          <span id="hugStatus" class="hug-status" aria-live="polite" hidden>
+            Hug delivered with extra sunflowers! 🌻💛
+          </span>
+        </div>
+      </article>
+
+      <div class="page-pager">
+        <a href="cake.html" class="btn btn-soft">← Birthday Cake</a>
+        <a href="index.html" class="btn btn-sun">Replay from Home 🌻</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cute-footer">
+    <div class="container">
+      Made with lots of sunshine by Ulfat for Anamta 🌻
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
