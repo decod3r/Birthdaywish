@@ -235,7 +235,7 @@
     },
     {
       tag: 'WISH 03 // REHMAN DAKAIT AURA',
-      text: 'Walk into every room this year with pure Dhurandar confidence. Rehman Dakait doesn’t ask for the spotlight — she owns it.',
+      text: 'Walk into every room this year with pure unstoppable confidence. Rehman Dakait doesn’t ask for the spotlight — she owns it.',
     },
     {
       tag: 'WISH 04 // UNSTOPPABLE WINS',
@@ -346,15 +346,22 @@
   }
 
   // --- Act 4: Interactive Birthday Cake Ceremony ---
+  const cakeImg = document.getElementById('cakeImg');
   const candleFlame = document.getElementById('candleFlame');
   const candleSmoke = document.getElementById('candleSmoke');
   const blowCandleBtn = document.getElementById('blowCandleBtn');
   const relightCandleBtn = document.getElementById('relightCandleBtn');
   const cakeStatusText = document.getElementById('cakeStatusText');
 
+  const LIT_CAKE_SRC = 'assets/sunflower-cake.jpg';
+  const UNLIT_CAKE_SRC = 'assets/sunflower-cake-unlit.jpg';
+  const preloadUnlit = new Image();
+  preloadUnlit.src = UNLIT_CAKE_SRC;
+
   if (blowCandleBtn && relightCandleBtn && candleFlame && candleSmoke && cakeStatusText) {
     blowCandleBtn.addEventListener('click', () => {
       candleFlame.classList.remove('is-lit');
+      if (cakeImg) cakeImg.src = UNLIT_CAKE_SRC;
       candleSmoke.classList.remove('is-puffing');
       void candleSmoke.offsetWidth; // trigger reflow for animation replay
       candleSmoke.classList.add('is-puffing');
@@ -370,6 +377,7 @@
     });
 
     relightCandleBtn.addEventListener('click', () => {
+      if (cakeImg) cakeImg.src = LIT_CAKE_SRC;
       candleFlame.classList.add('is-lit');
       candleSmoke.classList.remove('is-puffing');
       cakeStatusText.textContent =
