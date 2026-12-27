@@ -348,7 +348,7 @@
         btn.classList.add('is-bloomed', 'is-active');
         bloomed.add(i);
         if (wishPhoto && wish.photo) {
-          wishPhoto.src = wish.photo;
+          wishPhoto.src = wish.photo.replace('assets/', 'assets/thumbs/');
           wishPhoto.alt = wish.alt || wish.title;
           wishPhoto.hidden = false;
         }
@@ -369,7 +369,7 @@
         });
         const lastWish = wishes[wishes.length - 1];
         if (wishPhoto && lastWish.photo) {
-          wishPhoto.src = lastWish.photo;
+          wishPhoto.src = lastWish.photo.replace('assets/', 'assets/thumbs/');
           wishPhoto.alt = lastWish.alt || lastWish.title;
           wishPhoto.hidden = false;
         }
@@ -588,6 +588,13 @@
       if (lbCaption) lbCaption.textContent = item.caption;
       if (overlay) overlay.hidden = false;
       playBloomNote(currentIdx);
+
+      // Preload next & previous full-res photos for instant navigation
+      [-1, 1].forEach((offset) => {
+        const neighbor = memories[(currentIdx + offset + memories.length) % memories.length];
+        const pre = new Image();
+        pre.src = neighbor.src;
+      });
     }
 
     function closeLightbox() {
@@ -608,6 +615,8 @@
       card.type = 'button';
       card.id = `memory-${idx + 1}`;
       const posStyle = item.pos ? `style="object-position: ${item.pos};"` : '';
+
+      const thumbSrc = item.src.replace('assets/', 'assets/thumbs/');
 
       if (idx < sunflowerTotal) {
         card.className = 'memory-polaroid';
@@ -641,7 +650,7 @@
         card.innerHTML = `
           <span class="memory-tape" aria-hidden="true"></span>
           <div class="memory-img-box">
-            <img src="${item.src}" alt="${item.caption}" loading="lazy" ${posStyle} />
+            <img src="${thumbSrc}" alt="${item.caption}" decoding="async" ${posStyle} />
           </div>
           <p class="memory-caption">${item.caption}</p>
         `;
@@ -655,7 +664,7 @@
         card.innerHTML = `
           <span class="memory-tape" aria-hidden="true"></span>
           <div class="memory-img-box">
-            <img src="${item.src}" alt="${item.caption}" loading="lazy" ${posStyle} />
+            <img src="${thumbSrc}" alt="${item.caption}" loading="lazy" decoding="async" ${posStyle} />
           </div>
           <p class="memory-caption">${item.caption}</p>
         `;

@@ -47,6 +47,11 @@ html {
   scroll-behavior: smooth;
 }
 
+:focus-visible {
+  outline: 3px solid var(--sun-amber);
+  outline-offset: 4px;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -1032,6 +1037,7 @@ body {
   }
 
   .memory-polaroid,
+  .memory-polaroid.is-outer-petal,
   .memory-polaroid.is-sunflower-center {
     position: relative;
     left: auto;
@@ -1097,6 +1103,8 @@ body {
 .lightbox-card {
   position: relative;
   width: min(560px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
   background: var(--card-white);
   border-radius: var(--radius-card);
   padding: 1.15rem 1.15rem 1.5rem;
@@ -1398,5 +1406,70 @@ body {
 @media (max-width: 820px) {
   .moodboard-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .polaroid-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .strip-polaroid {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-main {
+    padding-top: 3.4rem;
+  }
+
+  .sound-floating {
+    top: 0.75rem;
+    right: 0.75rem;
+    font-size: 0.85rem;
+    padding: 0.38rem 0.75rem;
+  }
+
+  .welcome-card,
+  .letter-sheet,
+  .cake-card {
+    padding: 1.35rem;
+  }
+}
+
+/* TV & Large Display Optimization (1080p / 4K Smart TVs) */
+@media (min-width: 1600px) {
+  html {
+    font-size: 18px;
+  }
+
+  .container {
+    width: min(1160px, 88vw);
+  }
+
+  .page-main {
+    padding-left: 2vw;
+    padding-right: 2vw;
+  }
+
+  .polaroid-gallery {
+    transform: scale(1.08);
+    margin: 2rem auto 3.5rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 21px;
+  }
+
+  .container {
+    width: min(1360px, 84vw);
+  }
+
+  .polaroid-gallery {
+    transform: scale(1.22);
+    margin: 3.5rem auto 5rem;
   }
 }
