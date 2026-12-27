@@ -424,7 +424,7 @@
       },
       {
         src: 'assets/IMG-20261227-WA0024.jpg',
-        caption: 'Golden embroidery & the sweetest smile ✨',
+        caption: 'The sweetest smile ✨',
       },
       {
         src: 'assets/IMG-20261227-WA0002.jpg',
@@ -436,7 +436,7 @@
       },
       {
         src: 'assets/IMG-20261227-WA0005.jpg',
-        caption: 'Main character energy in front of the wild mural 🎨',
+        caption: 'Main character energy',
       },
       {
         src: 'assets/IMG-20261227-WA0003.jpg',
