@@ -431,6 +431,10 @@ body {
   object-fit: cover;
 }
 
+.polaroid-box.is-sunflower-hero img {
+  aspect-ratio: 4 / 5;
+}
+
 .polaroid-note {
   font-family: var(--font-hand);
   font-size: 1.45rem;
@@ -892,36 +896,43 @@ body {
 
 .polaroid-gallery {
   position: relative;
-  width: min(840px, 100%);
-  height: 840px;
+  width: min(920px, 100%);
+  height: 880px;
   margin: 0.5rem auto 2rem;
-  background: radial-gradient(circle at 50% 50%, rgba(254, 243, 199, 0.75) 0%, rgba(254, 243, 199, 0.18) 48%, transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(254, 243, 199, 0.8) 0%, rgba(254, 243, 199, 0.22) 50%, transparent 72%);
 }
 
 .memory-polaroid {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 138px;
+  width: 118px;
   background: var(--card-white);
-  border-radius: 22px;
-  padding: 0.4rem;
+  border-radius: 20px;
+  padding: 0.35rem;
   border: 2px solid rgba(251, 191, 36, 0.6);
   box-shadow: var(--shadow-cozy);
   cursor: pointer;
   text-align: center;
   opacity: 0;
+  z-index: 3;
   animation: sunflowerBloomOut 680ms var(--ease-bounce) forwards;
   transition: transform 280ms var(--ease-bounce), box-shadow 260ms ease, z-index 0s;
 }
 
+.memory-polaroid.is-outer-petal {
+  width: 112px;
+  z-index: 2;
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
 .memory-polaroid.is-sunflower-center {
-  width: 196px;
+  width: 174px;
   padding: 0.45rem;
   border-radius: 50%;
   border: 6px solid #784421;
-  box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.35), var(--shadow-cozy);
-  z-index: 4;
+  box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.38), var(--shadow-cozy);
+  z-index: 6;
   animation: sunflowerCenterPop 620ms var(--ease-bounce) forwards;
 }
 
@@ -1227,5 +1238,165 @@ body {
 
   .top-nav {
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   CREATIVE PHOTO ADDITIONS (Strip, Moodboard, Wish Cameo, Letter Duo)
+   ========================================================================== */
+.scrapbook-strip-head {
+  text-align: center;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.polaroid-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.35rem;
+  margin: 0 auto 2.5rem;
+}
+
+.strip-polaroid {
+  position: relative;
+  width: 178px;
+  background: var(--card-white);
+  border-radius: 18px;
+  padding: 0.5rem 0.5rem 0.85rem;
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  box-shadow: var(--shadow-cozy);
+  cursor: pointer;
+  text-align: center;
+  transform: rotate(var(--strip-rot, 0deg));
+  transition: transform 260ms var(--ease-bounce), box-shadow 240ms ease;
+}
+
+.strip-polaroid:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.04);
+  box-shadow: var(--shadow-hover);
+  z-index: 10;
+}
+
+.strip-polaroid .memory-img-box {
+  aspect-ratio: 4 / 5;
+}
+
+.strip-polaroid .memory-caption {
+  white-space: normal;
+  font-size: 1.12rem;
+  margin-top: 0.5rem;
+}
+
+/* Nicknames Moodboard */
+.moodboard-section {
+  margin: 2.75rem 0 1rem;
+}
+
+.moodboard-head {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.moodboard-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.mood-polaroid {
+  margin: 0;
+  background: var(--card-white);
+  padding: 0.55rem 0.55rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-cozy);
+  text-align: center;
+  transform: rotate(var(--mood-rot, 0deg));
+  transition: transform 260ms var(--ease-bounce), box-shadow 240ms ease;
+}
+
+.mood-polaroid:hover {
+  transform: rotate(0deg) translateY(-5px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+}
+
+.mood-polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 11px;
+  display: block;
+}
+
+.mood-polaroid figcaption {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--ink-caramel);
+  margin-top: 0.5rem;
+}
+
+/* Wishes Bubble Photo Cameo */
+.wish-bubble-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 4px solid var(--sun-gold);
+  box-shadow: 0 6px 16px rgba(92, 58, 33, 0.14);
+  margin: 0 auto 0.75rem;
+  display: block;
+}
+
+.wish-bubble-photo[hidden] {
+  display: none;
+}
+
+/* Letter Duo Polaroids */
+.letter-duo {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.letter-snap {
+  position: relative;
+  margin: 0;
+  width: 210px;
+  background: var(--bg-cream);
+  padding: 0.5rem 0.5rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-cozy);
+  text-align: center;
+  transform: rotate(var(--snap-rot, 0deg));
+  transition: transform 260ms var(--ease-bounce);
+}
+
+.letter-snap:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.letter-snap img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 11px;
+  display: block;
+}
+
+.letter-snap figcaption {
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--ink-caramel);
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 820px) {
+  .moodboard-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

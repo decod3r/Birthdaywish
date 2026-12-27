@@ -248,34 +248,49 @@
       {
         title: 'Sunflower Wish #1',
         text: 'May your year be as bright, sunny, and radiant as a whole field of sunflowers.',
+        photo: 'assets/sunflower.jpg',
+        alt: 'Anamta standing in a bright sunflower field',
       },
       {
         title: 'Sunflower Wish #2 (Ms. Hitler Edition)',
         text: 'May nobody test Ms. Hitler’s patience this year — and may your coffee always be perfect.',
+        photo: 'assets/IMG-20261227-WA0039.jpg',
+        alt: 'Anamta giving a classic Ms. Hitler side-eye',
       },
       {
         title: 'Sunflower Wish #3 (Rehman Dakait Edition)',
         text: 'Walk into every room with unstoppable Rehman Dakait confidence — you own the spotlight.',
+        photo: 'assets/IMG-20261227-WA0036.jpg',
+        alt: 'Anamta in sunglasses with Rehman Dakait aura',
       },
       {
         title: 'Sunflower Wish #4',
         text: 'Here’s to every big dream you’re chasing. May every single one bloom effortlessly for you.',
+        photo: 'assets/IMG-20261227-WA0047.jpg',
+        alt: 'Anamta smiling warmly at a cozy café with coffee',
       },
       {
         title: 'Sunflower Wish #5',
         text: 'Thank you for being the most loyal, hilarious, and wonderful friend anyone could ask for.',
+        photo: 'assets/IMG-20261227-WA0032.jpg',
+        alt: 'Ulfat and Anamta laughing together on her birthday',
       },
       {
         title: 'Sunflower Wish #6',
         text: 'May every ordinary day bring you at least one reason to smile wide and laugh out loud.',
+        photo: 'assets/IMG-20261227-WA0030.jpg',
+        alt: 'Anamta smiling over her shoulder in floral print',
       },
       {
         title: 'Sunflower Wish #7',
         text: 'Above all, Anamta, may you always feel deeply loved, celebrated, and surrounded by sunshine.',
+        photo: 'assets/IMG-20261227-WA0078.jpg',
+        alt: 'Anamta glowing in golden-hour light',
       },
     ];
 
     const bloomCounter = document.getElementById('bloomCounter');
+    const wishPhoto = document.getElementById('wishPhoto');
     const wishTitle = document.getElementById('wishTitle');
     const wishText = document.getElementById('wishText');
     const bloomAllBtn = document.getElementById('bloomAllBtn');
@@ -332,6 +347,11 @@
         document.querySelectorAll('.sunflower-tile').forEach((t) => t.classList.remove('is-active'));
         btn.classList.add('is-bloomed', 'is-active');
         bloomed.add(i);
+        if (wishPhoto && wish.photo) {
+          wishPhoto.src = wish.photo;
+          wishPhoto.alt = wish.alt || wish.title;
+          wishPhoto.hidden = false;
+        }
         if (wishTitle) wishTitle.textContent = wish.title;
         if (wishText) wishText.textContent = wish.text;
         playBloomNote(i);
@@ -347,8 +367,14 @@
           t.classList.add('is-bloomed');
           bloomed.add(i);
         });
-        if (wishTitle) wishTitle.textContent = wishes[wishes.length - 1].title;
-        if (wishText) wishText.textContent = wishes[wishes.length - 1].text;
+        const lastWish = wishes[wishes.length - 1];
+        if (wishPhoto && lastWish.photo) {
+          wishPhoto.src = lastWish.photo;
+          wishPhoto.alt = lastWish.alt || lastWish.title;
+          wishPhoto.hidden = false;
+        }
+        if (wishTitle) wishTitle.textContent = lastWish.title;
+        if (wishText) wishText.textContent = lastWish.text;
         refreshStatus();
       });
     }
@@ -412,11 +438,18 @@
 
   // --- Page 6: Polaroid Memories Scrapbook & Lightbox ---
   const galleryEl = document.getElementById('polaroidGallery');
+  const stripEl = document.getElementById('polaroidStrip');
   if (galleryEl) {
     const memories = [
       {
+        src: 'assets/sunflower.jpg',
+        caption: 'Our sunflower queen in her element 🌻',
+        pos: 'center 62%',
+      },
+      {
         src: 'assets/IMG-20261227-WA0000.jpg',
         caption: 'Birthday glow with white roses & fairy lights ♡',
+        pos: 'center 15%',
       },
       {
         src: 'assets/IMG-20261227-WA0014.jpg',
@@ -424,11 +457,27 @@
       },
       {
         src: 'assets/IMG-20261227-WA0024.jpg',
-        caption: 'The sweetest smile ✨',
+        caption: 'The sweetest golden-hour smile ✨',
       },
       {
         src: 'assets/IMG-20261227-WA0002.jpg',
         caption: 'Ms. Hitler holding court on the giant tree roots 👑',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0032.jpg',
+        caption: 'Best birthday laughs',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0036.jpg',
+        caption: 'Too cool for the camera 🕶️',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0047.jpg',
+        caption: 'Cozy café dates & warm lattes ☕',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0030.jpg',
+        caption: 'Over-the-shoulder smile & floral magic 🌸',
       },
       {
         src: 'assets/IMG-20261227-WA0011.jpg',
@@ -436,7 +485,51 @@
       },
       {
         src: 'assets/IMG-20261227-WA0005.jpg',
-        caption: 'Main character energy',
+        caption: 'Effortless main character energy ✨',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0027.jpg',
+        caption: 'Dinner table daydreams & pretty earrings 💫',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0028.jpg',
+        caption: 'Gorgeous look ✨',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0029.jpg',
+        caption: 'Stone arches & effortless style 🏛️',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0031.jpg',
+        caption: 'Festive maroon mirror check 🪞',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0033.jpg',
+        caption: 'Peeking through a hand-heart just for you ♡',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0037.jpg',
+        caption: 'Soft cream drape & those expressive eyes ✨',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0041.jpg',
+        caption: 'Vintage monochrome menu browsing 🖤',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0042.jpg',
+        caption: 'Jhumkas & the softest smile 💫',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0054.jpg',
+        caption: 'Celebrating our favorite human together 💐',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0077.jpg',
+        caption: 'Wrapped in coral & looking dreamy 🌸',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0078.jpg',
+        caption: 'Golden film-frame saree glow 🎞️',
       },
       {
         src: 'assets/IMG-20261227-WA0003.jpg',
@@ -452,7 +545,23 @@
       },
       {
         src: 'assets/IMG-20261227-WA0001.jpg',
-        caption: 'Unwrapping gifts & celebrating our favorite human 🎂',
+        caption: 'Unwrapping gifts & celebrating Anamta 🎁',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0035.jpg',
+        caption: 'Cozy brown cardigan mirror snap 🤎',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0038.jpg',
+        caption: 'Candid motion blur getting ready 🪞',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0039.jpg',
+        caption: 'Certified Ms. Hitler side-eye moment 👀',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0040.jpg',
+        caption: 'Mid-storyteller hand gestures ☝️',
       },
     ];
 
@@ -490,37 +599,69 @@
       if (playSlideshowBtn) playSlideshowBtn.textContent = 'Play Memory Slideshow ✨';
     }
 
+    const innerRingCount = 8;
+    const outerRingCount = 14;
+    const sunflowerTotal = 1 + innerRingCount + outerRingCount; // 23 in double-ring sunflower
+
     memories.forEach((item, idx) => {
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = 'memory-polaroid';
       card.id = `memory-${idx + 1}`;
-      card.style.animationDelay = `${idx * 95}ms`;
+      const posStyle = item.pos ? `style="object-position: ${item.pos};"` : '';
 
-      if (idx === 0) {
-        card.classList.add('is-sunflower-center');
-      } else {
-        const petalIndex = idx - 1;
-        const totalPetals = memories.length - 1; // 9 petals around center
-        const angleRad = ((petalIndex * (360 / totalPetals)) - 90) * (Math.PI / 180);
-        const radius = 295;
-        const tx = Math.round(Math.cos(angleRad) * radius);
-        const ty = Math.round(Math.sin(angleRad) * radius);
-        const rot = ((petalIndex % 2 === 0 ? -1 : 1) * (3 + (petalIndex % 4)));
-        card.style.setProperty('--tx', `${tx}px`);
-        card.style.setProperty('--ty', `${ty}px`);
-        card.style.setProperty('--rot', `${rot}deg`);
+      if (idx < sunflowerTotal) {
+        card.className = 'memory-polaroid';
+        card.style.animationDelay = `${idx * 55}ms`;
+
+        if (idx === 0) {
+          card.classList.add('is-sunflower-center');
+        } else if (idx <= innerRingCount) {
+          const petalIndex = idx - 1;
+          const angleRad = ((petalIndex * (360 / innerRingCount)) - 90) * (Math.PI / 180);
+          const radius = 195;
+          const tx = Math.round(Math.cos(angleRad) * radius);
+          const ty = Math.round(Math.sin(angleRad) * radius);
+          const rot = ((petalIndex % 2 === 0 ? -1 : 1) * (3 + (petalIndex % 4)));
+          card.style.setProperty('--tx', `${tx}px`);
+          card.style.setProperty('--ty', `${ty}px`);
+          card.style.setProperty('--rot', `${rot}deg`);
+        } else {
+          card.classList.add('is-outer-petal');
+          const petalIndex = idx - 1 - innerRingCount;
+          const angleRad = ((petalIndex * (360 / outerRingCount)) - 90 + (180 / outerRingCount)) * (Math.PI / 180);
+          const radius = 355;
+          const tx = Math.round(Math.cos(angleRad) * radius);
+          const ty = Math.round(Math.sin(angleRad) * radius);
+          const rot = ((petalIndex % 2 === 0 ? 1 : -1) * (2 + (petalIndex % 5)));
+          card.style.setProperty('--tx', `${tx}px`);
+          card.style.setProperty('--ty', `${ty}px`);
+          card.style.setProperty('--rot', `${rot}deg`);
+        }
+
+        card.innerHTML = `
+          <span class="memory-tape" aria-hidden="true"></span>
+          <div class="memory-img-box">
+            <img src="${item.src}" alt="${item.caption}" loading="lazy" ${posStyle} />
+          </div>
+          <p class="memory-caption">${item.caption}</p>
+        `;
+        card.addEventListener('click', () => openLightbox(idx));
+        galleryEl.appendChild(card);
+      } else if (stripEl) {
+        const stripIdx = idx - sunflowerTotal;
+        const rot = (stripIdx % 2 === 0 ? -1 : 1) * (1.5 + (stripIdx % 3));
+        card.className = 'strip-polaroid';
+        card.style.setProperty('--strip-rot', `${rot}deg`);
+        card.innerHTML = `
+          <span class="memory-tape" aria-hidden="true"></span>
+          <div class="memory-img-box">
+            <img src="${item.src}" alt="${item.caption}" loading="lazy" ${posStyle} />
+          </div>
+          <p class="memory-caption">${item.caption}</p>
+        `;
+        card.addEventListener('click', () => openLightbox(idx));
+        stripEl.appendChild(card);
       }
-
-      card.innerHTML = `
-        <span class="memory-tape" aria-hidden="true"></span>
-        <div class="memory-img-box">
-          <img src="${item.src}" alt="${item.caption}" loading="lazy" />
-        </div>
-        <p class="memory-caption">${item.caption}</p>
-      `;
-      card.addEventListener('click', () => openLightbox(idx));
-      galleryEl.appendChild(card);
     });
 
     if (lbClose) lbClose.addEventListener('click', closeLightbox);
