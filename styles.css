@@ -75,7 +75,7 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 900;
+  z-index: 950;
 }
 
 .container {
@@ -680,6 +680,30 @@ body {
   align-items: center;
 }
 
+.cake-card.has-video {
+  grid-template-columns: 0.9fr 0.95fr 1.05fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.cake-video-wrap {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  background: #1b120c;
+  box-shadow: var(--shadow-cozy);
+  animation: pageFadeUp 360ms var(--ease-bounce);
+}
+
+.cake-video-wrap video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 9 / 16;
+  max-height: 440px;
+  object-fit: cover;
+  background: #1b120c;
+}
+
 .cake-photo-wrap {
   position: relative;
   border-radius: 22px;
@@ -921,8 +945,12 @@ body {
   text-align: center;
   opacity: 0;
   z-index: 3;
+  transform: translate(
+    calc(-50% + var(--tx, 0px) * var(--ring-scale, 1)),
+    calc(-50% + var(--ty, 0px) * var(--ring-scale, 1))
+  ) rotate(var(--rot, 0deg)) scale(1);
   animation: sunflowerBloomOut 680ms var(--ease-bounce) forwards;
-  transition: transform 280ms var(--ease-bounce), box-shadow 260ms ease, z-index 0s;
+  transition: transform 280ms var(--ease-bounce), box-shadow 260ms ease, opacity 260ms ease, z-index 0s;
 }
 
 .memory-polaroid.is-outer-petal {
@@ -938,6 +966,7 @@ body {
   border: 6px solid #784421;
   box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.38), var(--shadow-cozy);
   z-index: 6;
+  transform: translate(-50%, -50%) scale(1);
   animation: sunflowerCenterPop 620ms var(--ease-bounce) forwards;
 }
 
@@ -958,7 +987,10 @@ body {
 }
 
 .memory-polaroid:not(.is-sunflower-center):hover {
-  transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) rotate(0deg) scale(1.12);
+  transform: translate(
+    calc(-50% + var(--tx, 0px) * var(--ring-scale, 1)),
+    calc(-50% + var(--ty, 0px) * var(--ring-scale, 1))
+  ) rotate(0deg) scale(1.12);
 }
 
 .memory-polaroid.is-sunflower-center:hover {
@@ -1022,68 +1054,78 @@ body {
   }
   to {
     opacity: 1;
-    transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) rotate(var(--rot, 0deg)) scale(1);
+    transform: translate(
+      calc(-50% + var(--tx, 0px) * var(--ring-scale, 1)),
+      calc(-50% + var(--ty, 0px) * var(--ring-scale, 1))
+    ) rotate(var(--rot, 0deg)) scale(1);
   }
 }
 
 @media (max-width: 840px) {
   .polaroid-gallery {
-    height: auto;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem;
-    background: none;
+    --ring-scale: 0.68;
+    width: min(620px, 100%);
+    height: 610px;
   }
 
-  .memory-polaroid,
-  .memory-polaroid.is-outer-petal,
+  .memory-polaroid {
+    width: 82px;
+    border-radius: 14px;
+    padding: 0.25rem;
+  }
+
+  .memory-polaroid.is-outer-petal {
+    width: 78px;
+  }
+
   .memory-polaroid.is-sunflower-center {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 100%;
-    border-radius: 18px;
-    padding: 0.55rem 0.55rem 0.9rem;
-    border: 1.5px solid rgba(251, 191, 36, 0.55);
-    box-shadow: var(--shadow-cozy);
-    animation: mobilePetalPop 520ms var(--ease-bounce) forwards;
+    width: 120px;
+    padding: 0.3rem;
+    border-width: 4px;
+    box-shadow: 0 0 0 7px rgba(251, 191, 36, 0.38), var(--shadow-cozy);
   }
 
-  .memory-polaroid.is-sunflower-center .memory-img-box {
-    border-radius: 12px;
-    aspect-ratio: 4 / 5;
-  }
-
-  .memory-polaroid.is-sunflower-center .memory-caption,
-  .memory-polaroid.is-sunflower-center .memory-tape {
-    display: block;
-  }
-
-  .memory-img-box {
-    aspect-ratio: 4 / 5;
-  }
-
-  .memory-caption {
-    white-space: normal;
-    font-size: 1.18rem;
-  }
-
-  .memory-polaroid:hover,
-  .memory-polaroid:not(.is-sunflower-center):hover,
-  .memory-polaroid.is-sunflower-center:hover {
-    transform: translateY(-4px) scale(1.02);
+  .memory-tape {
+    width: 32px;
+    height: 11px;
+    top: -6px;
   }
 }
 
-@keyframes mobilePetalPop {
-  from {
-    opacity: 0;
-    transform: scale(0.6) translateY(18px);
+@media (max-width: 560px) {
+  .polaroid-gallery {
+    --ring-scale: 0.39;
+    width: 100%;
+    height: 365px;
+    margin: 0.25rem auto 1.25rem;
   }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+
+  .memory-polaroid {
+    width: 48px;
+    border-radius: 10px;
+    padding: 0.16rem;
+    border-width: 1.5px;
+  }
+
+  .memory-polaroid.is-outer-petal {
+    width: 46px;
+  }
+
+  .memory-polaroid.is-sunflower-center {
+    width: 78px;
+    padding: 0.2rem;
+    border-width: 3.5px;
+    box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.38), var(--shadow-cozy);
+  }
+
+  .memory-img-box {
+    border-radius: 7px;
+  }
+
+  .memory-tape {
+    width: 20px;
+    height: 7px;
+    top: -4px;
   }
 }
 
@@ -1240,6 +1282,7 @@ body {
 @media (max-width: 820px) {
   .welcome-card,
   .cake-card,
+  .cake-card.has-video,
   .nickname-grid {
     grid-template-columns: 1fr;
   }
@@ -1471,5 +1514,158 @@ body {
   .polaroid-gallery {
     transform: scale(1.22);
     margin: 3.5rem auto 5rem;
+  }
+}
+
+/* Secret Bottom Easter Egg Bar */
+.easter-egg-bar {
+  margin: 4rem auto 0.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgba(67, 40, 24, 0.12);
+  text-align: center;
+  opacity: 0.72;
+  transition: opacity 260ms ease;
+}
+
+.easter-egg-bar:hover,
+.easter-egg-bar:focus-within {
+  opacity: 1;
+}
+
+.easter-egg-hint {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.65rem;
+}
+
+.easter-egg-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.easter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-caramel);
+  background: var(--bg-butter);
+  border: 1px solid rgba(224, 142, 11, 0.35);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-bounce), background-color 200ms ease, color 200ms ease;
+}
+
+.easter-btn:hover:not(:disabled) {
+  background: var(--sun-yellow);
+  color: var(--ink-cocoa);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.easter-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Snake Nest Placement States */
+.memory-polaroid.is-snake-hidden,
+.strip-polaroid.is-snake-hidden {
+  opacity: 0 !important;
+  animation: none !important;
+  transition: none !important;
+  pointer-events: none;
+}
+
+.memory-polaroid.is-snake-placed,
+.strip-polaroid.is-snake-placed {
+  opacity: 1 !important;
+  animation: none !important;
+  transition: opacity 280ms ease, transform 280ms var(--ease-bounce), box-shadow 260ms ease;
+}
+
+/* Official Birthday Voucher */
+.birthday-voucher {
+  position: relative;
+  margin: 1.5rem auto 0.25rem;
+  max-width: 480px;
+  background: var(--bg-cream);
+  border: 2.5px dashed var(--sun-amber);
+  border-radius: 20px;
+  padding: 1.35rem 1.4rem 1.45rem;
+  box-shadow: 0 12px 28px -12px rgba(224, 142, 11, 0.28);
+  text-align: center;
+  overflow: hidden;
+}
+
+.voucher-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sun-amber);
+  background: var(--sun-pale);
+  padding: 0.22rem 0.7rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.45rem;
+}
+
+.voucher-head h4 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0 0 0.85rem;
+  color: var(--ink-cocoa);
+}
+
+.voucher-perks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.15rem;
+  display: grid;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.voucher-perks li {
+  background: var(--card-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 0.55rem 0.85rem;
+  font-weight: 700;
+  color: var(--ink-cocoa);
+  font-size: 0.98rem;
+}
+
+.voucher-stamp {
+  display: inline-block;
+  margin-top: 0.85rem;
+  padding: 0.38rem 1rem;
+  border: 3px solid var(--leaf-green);
+  border-radius: 10px;
+  color: var(--leaf-green);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  transform: rotate(-4deg);
+  background: rgba(88, 129, 87, 0.08);
+  animation: stampSlam 340ms var(--ease-bounce) forwards;
+}
+
+@keyframes stampSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.9) rotate(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
   }
 }

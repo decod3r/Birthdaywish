@@ -32,7 +32,17 @@
         <h1 class="page-title">Make a <em>Sweet Wish</em></h1>
       </header>
 
-      <section class="cake-card">
+      <section id="cakeCard" class="cake-card">
+        <div id="cakeVideoWrap" class="cake-video-wrap" hidden>
+          <video
+            id="cakeVideo"
+            src="assets/Somi%20just%20got%20a%20new%20mic%20%F0%9F%8E%A4.mp4"
+            playsinline
+            controls
+            preload="auto"
+          ></video>
+        </div>
+
         <div class="cake-photo-wrap">
           <img
             id="cakeImg"
@@ -71,6 +81,15 @@
       <div class="page-pager">
         <a href="wishes.html" class="btn btn-soft">← Sunflower Wishes</a>
         <a href="letter.html" class="btn btn-sun">Next: A Note from Ulfat →</a>
+      </div>
+
+      <div class="easter-egg-bar" aria-label="Secret bottom easter egg">
+        <span class="easter-egg-hint">psst... a secret helper is waiting ✨</span>
+        <div class="easter-egg-actions">
+          <button id="easterDragonBtn" class="easter-btn" type="button" title="Summon the dragon to blow out the candle">
+            🐉 Summon Dragon
+          </button>
+        </div>
       </div>
     </div>
   </main>
