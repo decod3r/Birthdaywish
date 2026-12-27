@@ -495,6 +495,23 @@
       card.type = 'button';
       card.className = 'memory-polaroid';
       card.id = `memory-${idx + 1}`;
+      card.style.animationDelay = `${idx * 95}ms`;
+
+      if (idx === 0) {
+        card.classList.add('is-sunflower-center');
+      } else {
+        const petalIndex = idx - 1;
+        const totalPetals = memories.length - 1; // 9 petals around center
+        const angleRad = ((petalIndex * (360 / totalPetals)) - 90) * (Math.PI / 180);
+        const radius = 295;
+        const tx = Math.round(Math.cos(angleRad) * radius);
+        const ty = Math.round(Math.sin(angleRad) * radius);
+        const rot = ((petalIndex % 2 === 0 ? -1 : 1) * (3 + (petalIndex % 4)));
+        card.style.setProperty('--tx', `${tx}px`);
+        card.style.setProperty('--ty', `${ty}px`);
+        card.style.setProperty('--rot', `${rot}deg`);
+      }
+
       card.innerHTML = `
         <span class="memory-tape" aria-hidden="true"></span>
         <div class="memory-img-box">

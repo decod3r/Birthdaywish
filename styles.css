@@ -405,6 +405,8 @@ body {
 .welcome-art {
   text-align: center;
   position: relative;
+  align-self: start;
+  margin-top: -1rem;
 }
 
 .polaroid-box {
@@ -889,64 +891,81 @@ body {
 }
 
 .polaroid-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.75rem 1.45rem;
-  align-items: start;
+  position: relative;
+  width: min(840px, 100%);
+  height: 840px;
+  margin: 0.5rem auto 2rem;
+  background: radial-gradient(circle at 50% 50%, rgba(254, 243, 199, 0.75) 0%, rgba(254, 243, 199, 0.18) 48%, transparent 70%);
 }
 
 .memory-polaroid {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 138px;
   background: var(--card-white);
-  border-radius: 18px;
-  padding: 0.75rem 0.75rem 1.2rem;
-  border: 1.5px solid var(--border-soft);
+  border-radius: 22px;
+  padding: 0.4rem;
+  border: 2px solid rgba(251, 191, 36, 0.6);
   box-shadow: var(--shadow-cozy);
   cursor: pointer;
-  text-align: left;
-  transition: transform 300ms var(--ease-bounce), box-shadow 260ms ease;
+  text-align: center;
+  opacity: 0;
+  animation: sunflowerBloomOut 680ms var(--ease-bounce) forwards;
+  transition: transform 280ms var(--ease-bounce), box-shadow 260ms ease, z-index 0s;
 }
 
-.memory-polaroid:nth-child(odd) {
-  transform: rotate(-1.5deg);
+.memory-polaroid.is-sunflower-center {
+  width: 196px;
+  padding: 0.45rem;
+  border-radius: 50%;
+  border: 6px solid #784421;
+  box-shadow: 0 0 0 10px rgba(251, 191, 36, 0.35), var(--shadow-cozy);
+  z-index: 4;
+  animation: sunflowerCenterPop 620ms var(--ease-bounce) forwards;
 }
 
-.memory-polaroid:nth-child(even) {
-  transform: rotate(1.6deg);
+.memory-polaroid.is-sunflower-center .memory-img-box {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
 }
 
-.memory-polaroid:nth-child(3n) {
-  transform: rotate(-0.8deg) translateY(6px);
+.memory-polaroid.is-sunflower-center .memory-caption,
+.memory-polaroid.is-sunflower-center .memory-tape,
+.memory-polaroid .memory-caption {
+  display: none;
 }
 
 .memory-polaroid:hover {
-  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  z-index: 25;
   box-shadow: var(--shadow-hover);
-  z-index: 5;
+}
+
+.memory-polaroid:not(.is-sunflower-center):hover {
+  transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) rotate(0deg) scale(1.12);
+}
+
+.memory-polaroid.is-sunflower-center:hover {
+  transform: translate(-50%, -50%) scale(1.08);
 }
 
 .memory-tape {
   position: absolute;
-  top: -10px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%) rotate(-3deg);
-  width: 68px;
-  height: 20px;
-  background: rgba(251, 191, 36, 0.45);
+  width: 48px;
+  height: 15px;
+  background: rgba(251, 191, 36, 0.5);
   border-left: 2px dotted rgba(255, 255, 255, 0.75);
   border-right: 2px dotted rgba(255, 255, 255, 0.75);
   pointer-events: none;
 }
 
-.memory-polaroid:nth-child(even) .memory-tape {
-  background: rgba(244, 162, 158, 0.48);
-  transform: translateX(-50%) rotate(4deg);
-}
-
 .memory-img-box {
-  border-radius: 12px;
+  border-radius: 15px;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   background: var(--bg-butter);
 }
 
@@ -954,16 +973,101 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center 20%;
   display: block;
 }
 
 .memory-caption {
   font-family: var(--font-hand);
-  font-size: 1.35rem;
+  font-size: 1.05rem;
   color: var(--ink-cocoa);
-  margin: 0.75rem 0.25rem 0;
-  line-height: 1.25;
+  margin: 0.4rem 0.15rem 0;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes sunflowerCenterPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes sunflowerBloomOut {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) rotate(var(--rot, 0deg)) scale(1);
+  }
+}
+
+@media (max-width: 840px) {
+  .polaroid-gallery {
+    height: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+    background: none;
+  }
+
+  .memory-polaroid,
+  .memory-polaroid.is-sunflower-center {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    border-radius: 18px;
+    padding: 0.55rem 0.55rem 0.9rem;
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    box-shadow: var(--shadow-cozy);
+    animation: mobilePetalPop 520ms var(--ease-bounce) forwards;
+  }
+
+  .memory-polaroid.is-sunflower-center .memory-img-box {
+    border-radius: 12px;
+    aspect-ratio: 4 / 5;
+  }
+
+  .memory-polaroid.is-sunflower-center .memory-caption,
+  .memory-polaroid.is-sunflower-center .memory-tape {
+    display: block;
+  }
+
+  .memory-img-box {
+    aspect-ratio: 4 / 5;
+  }
+
+  .memory-caption {
+    white-space: normal;
+    font-size: 1.18rem;
+  }
+
+  .memory-polaroid:hover,
+  .memory-polaroid:not(.is-sunflower-center):hover,
+  .memory-polaroid.is-sunflower-center:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+}
+
+@keyframes mobilePetalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 /* Lightbox Modal */
