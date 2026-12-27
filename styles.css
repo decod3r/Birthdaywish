@@ -809,6 +809,230 @@ body {
   animation: pageFadeUp 320ms var(--ease-bounce);
 }
 
+/* Letter Keepsake Cameo Photo */
+.letter-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.letter-cameo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 4px solid var(--sun-pale);
+  box-shadow: var(--shadow-cozy);
+  transform: rotate(4deg);
+  flex-shrink: 0;
+}
+
+/* Nickname Card Real Photo */
+.card-photo-wrap {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+  aspect-ratio: 4 / 3;
+  border: 2px solid var(--bg-butter);
+}
+
+.card-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 420ms var(--ease-bounce);
+}
+
+.scrapbook-card:hover .card-photo-wrap img {
+  transform: scale(1.05);
+}
+
+.card-photo-emoji {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 253, 246, 0.92);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 12px rgba(67, 40, 24, 0.16);
+}
+
+/* ==========================================================================
+   PAGE: MEMORIES POLAROID SCRAPBOOK & LIGHTBOX
+   ========================================================================== */
+.memories-toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.polaroid-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.75rem 1.45rem;
+  align-items: start;
+}
+
+.memory-polaroid {
+  position: relative;
+  background: var(--card-white);
+  border-radius: 18px;
+  padding: 0.75rem 0.75rem 1.2rem;
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-cozy);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 300ms var(--ease-bounce), box-shadow 260ms ease;
+}
+
+.memory-polaroid:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.memory-polaroid:nth-child(even) {
+  transform: rotate(1.6deg);
+}
+
+.memory-polaroid:nth-child(3n) {
+  transform: rotate(-0.8deg) translateY(6px);
+}
+
+.memory-polaroid:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  box-shadow: var(--shadow-hover);
+  z-index: 5;
+}
+
+.memory-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 68px;
+  height: 20px;
+  background: rgba(251, 191, 36, 0.45);
+  border-left: 2px dotted rgba(255, 255, 255, 0.75);
+  border-right: 2px dotted rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+.memory-polaroid:nth-child(even) .memory-tape {
+  background: rgba(244, 162, 158, 0.48);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.memory-img-box {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-butter);
+}
+
+.memory-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.memory-caption {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--ink-cocoa);
+  margin: 0.75rem 0.25rem 0;
+  line-height: 1.25;
+}
+
+/* Lightbox Modal */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  background: rgba(67, 40, 24, 0.68);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  animation: pageFadeUp 240ms ease;
+}
+
+.lightbox-card {
+  position: relative;
+  width: min(560px, 100%);
+  background: var(--card-white);
+  border-radius: var(--radius-card);
+  padding: 1.15rem 1.15rem 1.5rem;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-butter);
+  color: var(--ink-cocoa);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 200ms var(--ease-bounce), background-color 200ms ease;
+}
+
+.lightbox-close:hover {
+  background: var(--sun-yellow);
+  transform: scale(1.08);
+}
+
+.lightbox-img-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  max-height: 62vh;
+  background: var(--bg-cream);
+}
+
+.lightbox-img-wrap img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.lightbox-caption {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  color: var(--ink-cocoa);
+  margin: 0.9rem 0 0.85rem;
+}
+
+.lightbox-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
 /* ==========================================================================
    FOOTER
    ========================================================================== */

@@ -409,4 +409,137 @@
       spawnPetals(24);
     });
   }
+
+  // --- Page 6: Polaroid Memories Scrapbook & Lightbox ---
+  const galleryEl = document.getElementById('polaroidGallery');
+  if (galleryEl) {
+    const memories = [
+      {
+        src: 'assets/IMG-20261227-WA0000.jpg',
+        caption: 'Birthday glow with white roses & fairy lights ♡',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0014.jpg',
+        caption: 'Pure Rehman Dakait aura by the vintage Benz 🕶️',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0024.jpg',
+        caption: 'Golden embroidery & the sweetest smile ✨',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0002.jpg',
+        caption: 'Ms. Hitler holding court on the giant tree roots 👑',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0011.jpg',
+        caption: 'Dipping feet in the waterfall & laughing freely 🌊',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0005.jpg',
+        caption: 'Main character energy in front of the wild mural 🎨',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0003.jpg',
+        caption: 'Crossing misty tea-hill bridges like a dream 🌿',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0004.jpg',
+        caption: 'Quiet lake breeze & mountain horizons ☁️',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0006.jpg',
+        caption: 'Peaceful waterfall moments in nature 🍃',
+      },
+      {
+        src: 'assets/IMG-20261227-WA0001.jpg',
+        caption: 'Unwrapping gifts & celebrating our favorite human 🎂',
+      },
+    ];
+
+    const overlay = document.getElementById('lightboxOverlay');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCaption = document.getElementById('lightboxCaption');
+    const lbClose = document.getElementById('lightboxClose');
+    const lbPrev = document.getElementById('lightboxPrev');
+    const lbNext = document.getElementById('lightboxNext');
+    const lbLike = document.getElementById('lightboxLike');
+    const playSlideshowBtn = document.getElementById('playSlideshowBtn');
+    const shuffleBtn = document.getElementById('shuffleMemoriesBtn');
+
+    let currentIdx = 0;
+    let slideTimer = null;
+
+    function openLightbox(idx) {
+      currentIdx = (idx + memories.length) % memories.length;
+      const item = memories[currentIdx];
+      if (lbImg) {
+        lbImg.src = item.src;
+        lbImg.alt = item.caption;
+      }
+      if (lbCaption) lbCaption.textContent = item.caption;
+      if (overlay) overlay.hidden = false;
+      playBloomNote(currentIdx);
+    }
+
+    function closeLightbox() {
+      if (overlay) overlay.hidden = true;
+      if (slideTimer) {
+        clearInterval(slideTimer);
+        slideTimer = null;
+      }
+      if (playSlideshowBtn) playSlideshowBtn.textContent = 'Play Memory Slideshow ✨';
+    }
+
+    memories.forEach((item, idx) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'memory-polaroid';
+      card.id = `memory-${idx + 1}`;
+      card.innerHTML = `
+        <span class="memory-tape" aria-hidden="true"></span>
+        <div class="memory-img-box">
+          <img src="${item.src}" alt="${item.caption}" loading="lazy" />
+        </div>
+        <p class="memory-caption">${item.caption}</p>
+      `;
+      card.addEventListener('click', () => openLightbox(idx));
+      galleryEl.appendChild(card);
+    });
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lbPrev) lbPrev.addEventListener('click', () => openLightbox(currentIdx - 1));
+    if (lbNext) lbNext.addEventListener('click', () => openLightbox(currentIdx + 1));
+    if (lbLike) {
+      lbLike.addEventListener('click', () => {
+        playSparkleChime();
+        spawnCelebration(35, true);
+      });
+    }
+    if (overlay) {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!overlay || overlay.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+    });
+
+    if (playSlideshowBtn) {
+      playSlideshowBtn.addEventListener('click', () => {
+        openLightbox(0);
+        if (slideTimer) clearInterval(slideTimer);
+        slideTimer = setInterval(() => openLightbox(currentIdx + 1), 2800);
+      });
+    }
+
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener('click', () => {
+        playSparkleChime();
+        spawnPetals(32);
+      });
+    }
+  }
 })();

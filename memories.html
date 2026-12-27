@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Memories — Happy Birthday, Anamta</title>
+  <meta name="description" content="A Polaroid scrapbook of Anamta's brightest moments." />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='12' fill='%235C3A21'/%3E%3Cg fill='%23FBBF24'%3E%3Cellipse cx='32' cy='10' rx='5' ry='10'/%3E%3Cellipse cx='32' cy='54' rx='5' ry='10'/%3E%3Cellipse cx='10' cy='32' rx='10' ry='5'/%3E%3Cellipse cx='54' cy='32' rx='10' ry='5'/%3E%3C/g%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="top-nav-wrap">
+    <div class="container top-nav">
+      <a href="index.html" class="brand-pill">
+        <span class="swaying-flower" aria-hidden="true">🌻</span>
+        <span>For Anamta</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Birthday pages">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="nicknames.html" class="nav-link">Nicknames</a>
+        <a href="memories.html" class="nav-link is-active">Memories</a>
+        <a href="wishes.html" class="nav-link">Wishes</a>
+        <a href="cake.html" class="nav-link">Cake</a>
+        <a href="letter.html" class="nav-link">Note</a>
+      </nav>
+
+      <button id="soundToggle" class="sound-btn" type="button" aria-pressed="true">
+        ♪ Chimes On
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <header class="page-header">
+        <span class="hand-note">Chapter 2 • Polaroid Scrapbook</span>
+        <h1 class="page-title">Moments That <em>Shine</em></h1>
+        <p class="page-subtitle">
+          Ten snapshots of you being effortlessly iconic, radiant, and
+          unforgettable. Tap any Polaroid to view it up close!
+        </p>
+      </header>
+
+      <div class="memories-toolbar">
+        <button id="playSlideshowBtn" class="btn btn-sun" type="button">
+          Play Memory Slideshow ✨
+        </button>
+        <button id="shuffleMemoriesBtn" class="btn btn-soft" type="button">
+          Shower Sunflowers 🌻
+        </button>
+      </div>
+
+      <section id="polaroidGallery" class="polaroid-gallery" aria-label="Anamta's Polaroid photo scrapbook">
+        <!-- Populated by script.js -->
+      </section>
+
+      <div class="page-pager">
+        <a href="nicknames.html" class="btn btn-soft">← Nicknames</a>
+        <a href="wishes.html" class="btn btn-sun">Next: Sunflower Wishes →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive Lightbox Modal -->
+  <div id="lightboxOverlay" class="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-card">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+      <div class="lightbox-controls">
+        <button id="lightboxPrev" class="btn btn-soft" type="button">← Prev</button>
+        <button id="lightboxLike" class="btn btn-blush" type="button">Send Sunflower 🌻</button>
+        <button id="lightboxNext" class="btn btn-soft" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="cute-footer">
+    <div class="container">
+      Made with lots of sunshine by Ulfat for Anamta 🌻
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
