@@ -32,47 +32,87 @@
         <h1 class="page-title">A Little <em>Birthday Note</em></h1>
       </header>
 
-      <article class="letter-sheet">
-        <span class="washi-tape tape-tl" aria-hidden="true"></span>
-        <span class="washi-tape tape-tr" aria-hidden="true"></span>
-
-        <div class="letter-header-row">
-          <h2>Dear Anamta,</h2>
-          <img
-            src="assets/IMG-20261227-WA0001.jpg"
-            alt="Anamta smiling with birthday flowers"
-            class="letter-cameo"
-          />
+      <section id="envelopeStage" class="envelope-stage">
+        <div id="envelopeWrap" class="envelope-wrap">
+          <div class="envelope-card">
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <button id="waxSealBtn" class="wax-seal-btn" type="button" aria-label="Open birthday letter">
+              <svg class="wax-seal-sun" viewBox="0 0 64 64" aria-hidden="true">
+                <g fill="#FBBF24">
+                  <ellipse cx="32" cy="11" rx="5" ry="10" />
+                  <ellipse cx="32" cy="53" rx="5" ry="10" />
+                  <ellipse cx="11" cy="32" rx="10" ry="5" />
+                  <ellipse cx="53" cy="32" rx="10" ry="5" />
+                  <ellipse cx="17" cy="17" rx="5" ry="10" transform="rotate(-45 17 17)" />
+                  <ellipse cx="47" cy="47" rx="5" ry="10" transform="rotate(-45 47 47)" />
+                  <ellipse cx="47" cy="17" rx="5" ry="10" transform="rotate(45 47 17)" />
+                  <ellipse cx="17" cy="47" rx="5" ry="10" transform="rotate(45 17 47)" />
+                </g>
+                <g fill="#FDE047">
+                  <ellipse cx="32" cy="13" rx="3.4" ry="8" transform="rotate(22.5 32 32)" />
+                  <ellipse cx="32" cy="13" rx="3.4" ry="8" transform="rotate(67.5 32 32)" />
+                  <ellipse cx="32" cy="13" rx="3.4" ry="8" transform="rotate(112.5 32 32)" />
+                  <ellipse cx="32" cy="13" rx="3.4" ry="8" transform="rotate(157.5 32 32)" />
+                  <ellipse cx="32" cy="13" rx="3.4" ry="8" transform="rotate(202.5 32 32)" />
+                  <ellipse cx="32" cy="13" rx="3.4" ry="8" transform="rotate(247.5 32 32)" />
+                  <ellipse cx="32" cy="13" rx="3.4" ry="8" transform="rotate(292.5 32 32)" />
+                  <ellipse cx="32" cy="13" rx="3.4" ry="8" transform="rotate(337.5 32 32)" />
+                </g>
+                <circle cx="32" cy="32" r="11" fill="#5C3A21" />
+              </svg>
+            </button>
+            <p class="envelope-to">For: <span>Anamta ♡</span></p>
+            <span class="envelope-hint">Tap the wax seal to open</span>
+          </div>
         </div>
 
-        <div class="letter-body">
-          <p>
-            Whether you’re in full <strong>Ms. Hitler</strong> mode keeping
-            everyone in line or channeling <strong>Rehman Dakait</strong> with
-            your unstoppable confidence, life is genuinely so much brighter and
-            funnier with you around.
-          </p>
-          <p>
-            Never lose that bold spark, your contagious laugh, or your love for
-            bright yellow sunflowers. I hope this year brings you endless
-            reasons to smile, big wins, and people who appreciate you as much
-            as I do.
-          </p>
-          <p class="letter-signature">
-            Happy Birthday, Anamta!<br />
-            With lots of love, Ulfat 🌻♡
-          </p>
-        </div>
+        <article id="letterSheet" class="letter-sheet" hidden>
+          <span class="washi-tape tape-tl" aria-hidden="true"></span>
+          <span class="washi-tape tape-tr" aria-hidden="true"></span>
 
-        <div class="hug-bar">
-          <button id="sendHugBtn" class="btn btn-blush" type="button">
-            Send a Birthday Hug Back ♡
-          </button>
-          <span id="hugStatus" class="hug-status" aria-live="polite" hidden>
-            Hug delivered with extra sunflowers! 🌻💛
-          </span>
-        </div>
-      </article>
+          <div class="letter-header-row">
+            <h2>Dear Anamta,</h2>
+            <img
+              src="assets/thumbs/IMG-20261227-WA0001.jpg"
+              alt="Anamta smiling with birthday flowers"
+              class="letter-cameo"
+            />
+          </div>
+
+          <div class="letter-body">
+            <p>
+              Happy Birthday to the one person who can switch from full
+              <strong>Ms. Hitler</strong> discipline to effortless
+              <strong>Rehman Dakait</strong> swagger in two seconds flat — and
+              still melt the moment a bright yellow sunflower shows up.
+            </p>
+            <p>
+              Looking through all our memories together, every laugh, every
+              chaotic story, and every quiet coffee moment is brighter simply
+              because you’re in it. Thank you for being fiercely loyal,
+              unapologetically yourself, and the kind of friend who makes every
+              room feel alive.
+            </p>
+            <p>
+              Here’s to a year filled with fresh sunflowers, big wins, peaceful
+              mornings, and zero people testing your patience.
+            </p>
+            <p class="letter-signature">
+              Happy Birthday, Anamta!<br />
+              Always cheering for you — Ulfat 🌻♡
+            </p>
+          </div>
+
+          <div class="hug-bar">
+            <button id="sendHugBtn" class="btn btn-blush" type="button">
+              Send a Birthday Hug Back ♡
+            </button>
+            <span id="hugStatus" class="hug-status" aria-live="polite" hidden>
+              Hug delivered with extra sunflowers! 🌻💛
+            </span>
+          </div>
+        </article>
+      </section>
 
       <div class="page-pager">
         <a href="cake.html" class="btn btn-soft">← Birthday Cake</a>

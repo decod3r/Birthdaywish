@@ -1494,7 +1494,25 @@
     });
   }
 
-  // --- Page 5: Letter from Ulfat ---
+  // --- Page 5: Letter from Ulfat (Sunflower Wax-Seal Envelope + Hug) ---
+  const envelopeWrap = document.getElementById('envelopeWrap');
+  const waxSealBtn = document.getElementById('waxSealBtn');
+  const letterSheet = document.getElementById('letterSheet');
+
+  if (envelopeWrap && waxSealBtn && letterSheet) {
+    waxSealBtn.addEventListener('click', () => {
+      const card = envelopeWrap.querySelector('.envelope-card');
+      if (card) card.classList.add('is-opening');
+      playSparkleChime();
+      spawnCelebration(38, true);
+      setTimeout(() => {
+        envelopeWrap.hidden = true;
+        letterSheet.hidden = false;
+        letterSheet.classList.add('is-unfolding');
+      }, 320);
+    });
+  }
+
   const sendHugBtn = document.getElementById('sendHugBtn');
   const hugStatus = document.getElementById('hugStatus');
   if (sendHugBtn && hugStatus) {
@@ -1890,5 +1908,56 @@
         spawnLizards(10);
       });
     }
+  }
+
+  // --- Global Pocket Bee Compliment Buddy ---
+  const beeCompliments = [
+    'Certified main character energy today! ✨',
+    'Ms. Hitler deserves iced coffee and zero nonsense ☕',
+    '10/10 smile — brighter than a sunflower field 🌻',
+    'Rehman Dakait walked in & owned the room 🕶️',
+    'Reminder: you are Ulfat’s favorite human ♡',
+    'Strict on the outside, total sweetheart inside 💛',
+    'May today bring you fresh yellow sunflowers! 🌻',
+    'Nobody pulls off effortless style like you do ✨',
+  ];
+
+  const beeWrap = document.createElement('div');
+  beeWrap.className = 'pocket-bee-wrap';
+  beeWrap.innerHTML = `
+    <div id="beeSpeechBubble" class="bee-bubble" hidden></div>
+    <button id="pocketBeeBtn" class="pocket-bee-btn" type="button" aria-label="Tap the cute bee for a birthday compliment" title="Tap me!">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <ellipse cx="16" cy="13" rx="6" ry="4" fill="#E0F2FE" stroke="#432818" stroke-width="1.5" transform="rotate(-20 16 13)" />
+        <ellipse cx="24" cy="13" rx="6" ry="4" fill="#E0F2FE" stroke="#432818" stroke-width="1.5" transform="rotate(20 24 13)" />
+        <ellipse cx="20" cy="23" rx="9" ry="7" fill="#FBBF24" stroke="#432818" stroke-width="1.8" />
+        <path d="M17 16.5 V29.5 M23 16.5 V29.5" stroke="#432818" stroke-width="2" />
+        <circle cx="25.5" cy="21.5" r="1.3" fill="#432818" />
+      </svg>
+    </button>
+  `;
+  document.body.appendChild(beeWrap);
+
+  const pocketBeeBtn = document.getElementById('pocketBeeBtn');
+  const beeBubble = document.getElementById('beeSpeechBubble');
+  let lastBeeIdx = -1;
+  let beeHideTimer = null;
+
+  if (pocketBeeBtn && beeBubble) {
+    pocketBeeBtn.addEventListener('click', () => {
+      let idx = Math.floor(Math.random() * beeCompliments.length);
+      if (idx === lastBeeIdx) idx = (idx + 1) % beeCompliments.length;
+      lastBeeIdx = idx;
+
+      beeBubble.textContent = beeCompliments[idx];
+      beeBubble.hidden = false;
+      playTone(880, 0.14, 0, 'sine', 0.045);
+      playTone(1046.5, 0.18, 0.07, 'sine', 0.045);
+
+      if (beeHideTimer) clearTimeout(beeHideTimer);
+      beeHideTimer = setTimeout(() => {
+        beeBubble.hidden = true;
+      }, 4200);
+    });
   }
 })();

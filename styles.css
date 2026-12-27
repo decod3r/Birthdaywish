@@ -1669,3 +1669,226 @@ body {
     transform: scale(1) rotate(-4deg);
   }
 }
+
+/* Sunflower Wax-Seal Envelope */
+.envelope-stage {
+  position: relative;
+  margin: 0.5rem auto 1.5rem;
+}
+
+.envelope-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 1rem auto 2rem;
+  perspective: 900px;
+}
+
+.envelope-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: linear-gradient(165deg, #fffdf6 0%, #fdf2d6 100%);
+  border: 2px solid rgba(224, 142, 11, 0.34);
+  border-radius: 22px;
+  padding: 11.5rem 2rem 2.4rem;
+  box-shadow: var(--shadow-cozy);
+  text-align: center;
+  overflow: hidden;
+  transition: transform 420ms var(--ease-bounce), opacity 340ms ease;
+}
+
+/* Subtle folded side seams meeting at the closure corner */
+.envelope-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, transparent 49.4%, rgba(156, 122, 101, 0.14) 49.8%, transparent 50.4%),
+    linear-gradient(to bottom left, transparent 49.4%, rgba(156, 122, 101, 0.14) 49.8%, transparent 50.4%);
+  background-size: 50% 100%;
+  background-position: left top, right top;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.envelope-card.is-opening {
+  transform: translateY(18px) scale(0.96);
+  opacity: 0;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 132px;
+  background: linear-gradient(180deg, #fae8b8 0%, #f6dca0 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 4px 6px rgba(67, 40, 24, 0.12));
+  transform-origin: top center;
+  transition: transform 360ms ease;
+  z-index: 2;
+}
+
+.envelope-card.is-opening .envelope-flap {
+  transform: rotateX(150deg);
+}
+
+.letter-sheet.is-unfolding {
+  animation: letterUnfold 520ms var(--ease-bounce) forwards;
+}
+
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.envelope-to {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-hand);
+  font-size: 1.95rem;
+  color: var(--ink-cocoa);
+  margin: 0.25rem 0 0.15rem;
+}
+
+.envelope-to span {
+  color: var(--blush-coral);
+}
+
+.envelope-from {
+  position: relative;
+  z-index: 1;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 0 0 0.5rem;
+}
+
+.envelope-hint {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--ink-caramel);
+}
+
+/* Realistic Red Wax Stamp sitting directly on the V-flap closure corner */
+.wax-seal-btn {
+  position: absolute;
+  left: 50%;
+  top: 132px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  border-radius: 52% 48% 54% 46% / 47% 53% 48% 52%;
+  border: 3px solid #7f1d1d;
+  background: radial-gradient(circle at 32% 28%, #ef4444 0%, #b91c1c 46%, #7f1d1d 84%, #450a0a 100%);
+  box-shadow:
+    inset 0 3px 6px rgba(255, 210, 210, 0.28),
+    inset 0 -4px 8px rgba(45, 5, 5, 0.65),
+    0 10px 22px rgba(69, 10, 10, 0.42);
+  cursor: pointer;
+  transition: transform 240ms var(--ease-bounce), box-shadow 220ms ease;
+}
+
+.wax-seal-btn::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(254, 202, 202, 0.35);
+  box-shadow: inset 0 2px 5px rgba(45, 5, 5, 0.55);
+  pointer-events: none;
+}
+
+.wax-seal-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1) rotate(-5deg);
+  box-shadow:
+    inset 0 3px 6px rgba(255, 210, 210, 0.32),
+    inset 0 -4px 8px rgba(45, 5, 5, 0.65),
+    0 14px 28px rgba(69, 10, 10, 0.5);
+}
+
+.wax-seal-sun {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 2px 2px rgba(45, 5, 5, 0.45));
+}
+
+/* Pocket Bee Compliment Buddy */
+.pocket-bee-wrap {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 890;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.bee-bubble {
+  max-width: 230px;
+  background: var(--card-white);
+  color: var(--ink-cocoa);
+  border: 2px solid var(--sun-yellow);
+  border-radius: 16px 16px 4px 16px;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: var(--shadow-cozy);
+  pointer-events: auto;
+  animation: pageFadeUp 240ms var(--ease-bounce);
+}
+
+.pocket-bee-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 191, 36, 0.7);
+  background: var(--bg-cream);
+  box-shadow: var(--shadow-cozy);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  animation: floatBob 3.2s ease-in-out infinite;
+  transition: transform 220ms var(--ease-bounce), background-color 200ms ease;
+}
+
+.pocket-bee-btn:hover {
+  background: var(--sun-pale);
+  transform: scale(1.12);
+}
+
+.pocket-bee-btn svg {
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 640px) {
+  .pocket-bee-wrap {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+
+  .pocket-bee-btn {
+    width: 48px;
+    height: 48px;
+  }
+}
