@@ -346,6 +346,49 @@
     startLoop();
   }
 
+  function spawnFlyingBouquetFlowers(count = 36) {
+    if (!canvas) return;
+    const kinds = ['sunflower', 'black_orchid', 'white_rose'];
+    const cx = canvas.width * 0.5;
+    const cy = canvas.height * 0.48;
+    for (let i = 0; i < count; i++) {
+      const kind = kinds[i % kinds.length];
+      const edge = i % 4;
+      let sx = Math.random() * canvas.width;
+      let sy = -30;
+      if (edge === 1) {
+        sx = canvas.width + 30;
+        sy = Math.random() * canvas.height;
+      } else if (edge === 2) {
+        sx = Math.random() * canvas.width;
+        sy = canvas.height + 30;
+      } else if (edge === 3) {
+        sx = -30;
+        sy = Math.random() * canvas.height;
+      }
+      const dx = cx - sx + (Math.random() - 0.5) * 260;
+      const dy = cy - sy + (Math.random() - 0.5) * 220;
+      const dist = Math.hypot(dx, dy) || 1;
+      const speed = 2.6 + Math.random() * 2.8;
+      particles.push({
+        x: sx,
+        y: sy,
+        vx: (dx / dist) * speed,
+        vy: (dy / dist) * speed,
+        size: 15 + Math.random() * 11,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.045,
+        color: kind === 'sunflower' ? '#FBBF24' : kind === 'black_orchid' ? '#2E1065' : '#FFFDF8',
+        life: 1,
+        decay: 0.0042 + Math.random() * 0.0025,
+        kind,
+        bloomProgress: 0.3,
+        flyingBouquet: true,
+      });
+    }
+    startLoop();
+  }
+
   function spawnSunflowerBloom(count = 26) {
     if (!canvas) return;
     for (let i = 0; i < count; i++) {
@@ -429,15 +472,20 @@
         if (p.kind === 'confetti' || p.kind === 'heart') {
           p.vy += 0.12;
           p.vx *= 0.99;
-        } else if (p.kind === 'sunflower') {
+        } else if (p.kind === 'sunflower' || p.kind === 'black_orchid' || p.kind === 'white_rose') {
           p.bloomProgress = Math.min(1, (p.bloomProgress || 0) + 0.06);
-          p.vx += Math.sin(p.y * 0.025) * 0.02;
+          if (p.flyingBouquet) {
+            p.vx *= 0.985;
+            p.vy *= 0.985;
+          } else {
+            p.vx += Math.sin(p.y * 0.025) * 0.02;
+          }
         } else {
           p.vx += Math.sin(p.y * 0.02) * 0.025;
         }
         p.life -= p.decay;
 
-        if (p.life <= 0 || p.y > canvas.height + 50) {
+        if (p.life <= 0 || (!p.flyingBouquet && p.y > canvas.height + 50)) {
           particles.splice(i, 1);
           continue;
         }
@@ -468,6 +516,51 @@
           ctx.beginPath();
           ctx.arc(0, 0, s * 0.36, 0, Math.PI * 2);
           ctx.fill();
+        } else if (p.kind === 'black_orchid') {
+          const s = p.size * (0.3 + 0.7 * (p.bloomProgress || 1));
+          // Velvety obsidian-plum 5-petal orchid
+          for (let k = 0; k < 5; k++) {
+            ctx.save();
+            ctx.rotate((Math.PI * 2 * k) / 5 - Math.PI / 2);
+            ctx.fillStyle = k % 2 === 0 ? '#1E1B2E' : '#3B0764';
+            ctx.beginPath();
+            ctx.ellipse(0, -s * 0.56, s * 0.28, s * 0.54, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          // Delicate golden-violet throat lip
+          ctx.fillStyle = '#A855F7';
+          ctx.beginPath();
+          ctx.ellipse(0, s * 0.18, s * 0.26, s * 0.32, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FBBF24';
+          ctx.beginPath();
+          ctx.arc(0, 0, s * 0.14, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.kind === 'white_rose') {
+          const s = p.size * (0.3 + 0.7 * (p.bloomProgress || 1));
+          // Outer soft ivory petals
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = 'rgba(214, 198, 178, 0.7)';
+          ctx.lineWidth = 0.9;
+          for (let k = 0; k < 6; k++) {
+            ctx.save();
+            ctx.rotate((Math.PI * 2 * k) / 6);
+            ctx.beginPath();
+            ctx.arc(s * 0.38, 0, s * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          }
+          // Inner warm cream spiral petals
+          ctx.fillStyle = '#FEF3C7';
+          ctx.beginPath();
+          ctx.arc(0, 0, s * 0.36, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#E6CCB2';
+          ctx.beginPath();
+          ctx.arc(0, 0, s * 0.2, 0.3, Math.PI * 1.7);
+          ctx.stroke();
         } else if (p.kind === 'heart') {
           const s = p.size * 0.7;
           ctx.beginPath();
@@ -1958,6 +2051,93 @@
       beeHideTimer = setTimeout(() => {
         beeBubble.hidden = true;
       }, 4200);
+    });
+  }
+
+  // --- Flying Flower Bouquet Experience (Sunflower, Black Orchid & White Rose) ---
+  const receiveBouquetBtn = document.getElementById('receiveBouquetBtn');
+  if (receiveBouquetBtn) {
+    let bouquetOverlay = null;
+    let bouquetTimer = null;
+
+    const createBouquetModal = () => {
+      if (bouquetOverlay) return bouquetOverlay;
+      bouquetOverlay = document.createElement('div');
+      bouquetOverlay.className = 'bouquet-overlay';
+      bouquetOverlay.setAttribute('role', 'dialog');
+      bouquetOverlay.setAttribute('aria-modal', 'true');
+      bouquetOverlay.setAttribute('aria-label', 'Your Birthday Bouquet');
+      bouquetOverlay.innerHTML = `
+        <div class="bouquet-card">
+          <div id="bouquetIntro">
+            <p class="bouquet-quote">
+              “Last year I found out this makes you awkward — so here’s another year of doing the exact same thing!” ♡
+            </p>
+            <p class="bouquet-waiting">Your bouquet is flying in... 🌻</p>
+          </div>
+          <div id="bouquetReveal" hidden>
+            <div class="bouquet-photo-wrap">
+              <img
+                src="assets/bouquet.webp"
+                alt="A bouquet of sunflowers, black orchids, and white roses"
+                class="bouquet-photo"
+              />
+            </div>
+            <p class="bouquet-subtitle">Sunflowers, Black Orchids &amp; White Roses — hand-picked with love ♡</p>
+            <div class="bouquet-actions">
+              <button id="bouquetMoreBtn" class="btn btn-sun" type="button">Shower More Flowers ✨</button>
+              <button id="bouquetCloseBtn" class="btn btn-soft" type="button">Keep &amp; Close ♡</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(bouquetOverlay);
+
+      const closeBouquet = () => {
+        if (bouquetTimer) {
+          clearTimeout(bouquetTimer);
+          bouquetTimer = null;
+        }
+        if (bouquetOverlay) bouquetOverlay.hidden = true;
+      };
+
+      bouquetOverlay.querySelector('#bouquetCloseBtn').addEventListener('click', closeBouquet);
+      bouquetOverlay.querySelector('#bouquetMoreBtn').addEventListener('click', () => {
+        playSparkleChime();
+        spawnFlyingBouquetFlowers(36);
+        spawnPetals(20);
+      });
+      bouquetOverlay.addEventListener('click', (e) => {
+        if (e.target === bouquetOverlay) closeBouquet();
+      });
+
+      return bouquetOverlay;
+    };
+
+    receiveBouquetBtn.addEventListener('click', () => {
+      if (bouquetTimer) {
+        clearTimeout(bouquetTimer);
+        bouquetTimer = null;
+      }
+
+      const modal = createBouquetModal();
+      const introEl = modal.querySelector('#bouquetIntro');
+      const revealEl = modal.querySelector('#bouquetReveal');
+      if (introEl) introEl.hidden = false;
+      if (revealEl) revealEl.hidden = true;
+      modal.hidden = false;
+
+      playTone(659.25, 0.22, 0, 'sine', 0.045);
+
+      bouquetTimer = setTimeout(() => {
+        if (introEl) introEl.hidden = true;
+        if (revealEl) revealEl.hidden = false;
+        playFanfare();
+        spawnFlyingBouquetFlowers(40);
+        spawnPetals(24);
+        bouquetTimer = null;
+      }, 8000);
     });
   }
 })();

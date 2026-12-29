@@ -1892,3 +1892,136 @@ body {
     height: 48px;
   }
 }
+
+.voucher-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   FLYING FLOWER BOUQUET MODAL
+   ========================================================================== */
+.bouquet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  background: rgba(67, 40, 24, 0.58);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1.15rem;
+  animation: pageFadeUp 320ms ease;
+}
+
+.bouquet-card {
+  position: relative;
+  width: min(500px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 30%, #fffdf6 0%, #fff5db 100%);
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  border-radius: 28px;
+  padding: 1.4rem 1.35rem 1.65rem;
+  box-shadow: 0 28px 65px rgba(45, 22, 10, 0.35);
+  text-align: center;
+  animation: bouquetArrive 520ms var(--ease-bounce) forwards;
+}
+
+@keyframes bouquetArrive {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bouquet-svg-wrap {
+  width: min(350px, 86vw);
+  margin: 0.2rem auto 0.4rem;
+  filter: drop-shadow(0 16px 26px rgba(67, 40, 24, 0.16));
+}
+
+.bouquet-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 2.5vw, 1.32rem);
+  font-weight: 600;
+  color: var(--ink-cocoa);
+  line-height: 1.45;
+  margin: 0.25rem auto 0.85rem;
+}
+
+.bouquet-waiting {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--ink-caramel);
+  margin: 0.5rem 0 0.25rem;
+  animation: pulseGlow 1.2s ease-in-out infinite alternate;
+}
+
+.bouquet-photo-wrap {
+  width: min(320px, 80vw);
+  margin: 0.2rem auto 0.65rem;
+  overflow: hidden;
+  border-radius: 20px;
+  animation: bouquetArrive 560ms var(--ease-bounce) forwards;
+}
+
+.bouquet-photo {
+  width: 100%;
+  display: block;
+  transform: scale(1.08);
+  filter: drop-shadow(0 14px 22px rgba(67, 40, 24, 0.18));
+}
+
+.bouquet-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bq-flower {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: bqPop 540ms var(--ease-bounce) forwards;
+}
+
+@keyframes bqPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-18deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.bouquet-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--ink-cocoa);
+  margin: 0.35rem 0 0.25rem;
+}
+
+.bouquet-subtitle {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: var(--ink-caramel);
+  margin: 0 0 1.05rem;
+  line-height: 1.25;
+}
+
+.bouquet-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
