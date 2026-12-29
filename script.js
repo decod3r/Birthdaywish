@@ -1372,7 +1372,7 @@
       },
       {
         title: 'Sunflower Wish #7',
-        text: 'Above all, Anamta, may you always feel deeply loved, celebrated, and surrounded by sunshine.',
+        text: 'Above all, may you always feel deeply loved, celebrated, and surrounded by sunshine.',
         photo: 'assets/IMG-20261227-WA0078.jpg',
         alt: 'Anamta glowing in golden-hour light',
       },
@@ -1495,7 +1495,7 @@
       candleSmoke.classList.add('is-puffing');
 
       cakeStatus.textContent =
-        'Yay! Wish made! Happy Birthday, Anamta — may every single wish come true!';
+        'Yay! Wish made! Happy Birthday, Ms. Hitler — may every single wish come true!';
       blowBtn.hidden = true;
       relightBtn.hidden = false;
 
@@ -1607,20 +1607,20 @@
       },
       {
         src: 'assets/IMG-20261227-WA0000.jpg',
-        caption: 'Birthday glow with white roses & fairy lights ♡',
+        caption: 'Jijji flowers dekho jara',
         pos: 'center 15%',
       },
       {
         src: 'assets/IMG-20261227-WA0014.jpg',
-        caption: 'Pure Rehman Dakait aura by the vintage Benz 🕶️',
+        caption: 'Pure Rehman Dakait aura 🕶️',
       },
       {
         src: 'assets/IMG-20261227-WA0024.jpg',
-        caption: 'The sweetest golden-hour smile ✨',
+        caption: 'The sweetest smile ✨',
       },
       {
         src: 'assets/IMG-20261227-WA0002.jpg',
-        caption: 'Ms. Hitler holding court on the giant tree roots 👑',
+        caption: 'Twining',
       },
       {
         src: 'assets/IMG-20261227-WA0032.jpg',
@@ -1636,11 +1636,11 @@
       },
       {
         src: 'assets/IMG-20261227-WA0030.jpg',
-        caption: 'Over-the-shoulder smile & floral magic 🌸',
+        caption: 'Ye kaun h jisne poo ko mudke ni dekha',
       },
       {
         src: 'assets/IMG-20261227-WA0011.jpg',
-        caption: 'Dipping feet in the waterfall & laughing freely 🌊',
+        caption: 'When she is truly happy you can hear her far from another continent',
       },
       {
         src: 'assets/IMG-20261227-WA0005.jpg',
@@ -1648,15 +1648,15 @@
       },
       {
         src: 'assets/IMG-20261227-WA0027.jpg',
-        caption: 'Dinner table daydreams & pretty earrings 💫',
+        caption: 'Pretty earrings',
       },
       {
         src: 'assets/IMG-20261227-WA0028.jpg',
-        caption: 'Gorgeous look ✨',
+        caption: 'Shaadi k lye bhejne wali photo',
       },
       {
         src: 'assets/IMG-20261227-WA0029.jpg',
-        caption: 'Stone arches & effortless style 🏛️',
+        caption: 'Pushing the boundary to make space for her style',
       },
       {
         src: 'assets/IMG-20261227-WA0031.jpg',
@@ -1664,15 +1664,15 @@
       },
       {
         src: 'assets/IMG-20261227-WA0033.jpg',
-        caption: 'Peeking through a hand-heart just for you ♡',
+        caption: 'Secret softy',
       },
       {
         src: 'assets/IMG-20261227-WA0037.jpg',
-        caption: 'Soft cream drape & those expressive eyes ✨',
+        caption: 'The eyes: The only expressive parts of her body',
       },
       {
         src: 'assets/IMG-20261227-WA0041.jpg',
-        caption: 'Vintage monochrome menu browsing 🖤',
+        caption: 'Pretending to read but only I know that English doesn’t come to her 😂',
       },
       {
         src: 'assets/IMG-20261227-WA0042.jpg',
@@ -1680,11 +1680,11 @@
       },
       {
         src: 'assets/IMG-20261227-WA0054.jpg',
-        caption: 'Celebrating our favorite human together 💐',
+        caption: 'Celebrating our favorite human 💐',
       },
       {
         src: 'assets/IMG-20261227-WA0077.jpg',
-        caption: 'Wrapped in coral & looking dreamy 🌸',
+        caption: 'Beauty with slow brain and innocent face',
       },
       {
         src: 'assets/IMG-20261227-WA0078.jpg',
@@ -1692,27 +1692,27 @@
       },
       {
         src: 'assets/IMG-20261227-WA0003.jpg',
-        caption: 'Crossing misty tea-hill bridges like a dream 🌿',
+        caption: 'Testing the bridge durability',
       },
       {
         src: 'assets/IMG-20261227-WA0004.jpg',
-        caption: 'Quiet lake breeze & mountain horizons ☁️',
+        caption: 'Aesthetic queen',
       },
       {
         src: 'assets/IMG-20261227-WA0006.jpg',
-        caption: 'Peaceful waterfall moments in nature 🍃',
+        caption: 'Aesthetic queen minus aesthetics',
       },
       {
         src: 'assets/IMG-20261227-WA0001.jpg',
-        caption: 'Unwrapping gifts & celebrating Anamta 🎁',
+        caption: 'The smile people are ready to change their religion for 😉',
       },
       {
         src: 'assets/IMG-20261227-WA0035.jpg',
-        caption: 'Cozy brown cardigan mirror snap 🤎',
+        caption: 'Aesthetic queen with messy hair',
       },
       {
         src: 'assets/IMG-20261227-WA0038.jpg',
-        caption: 'Candid motion blur getting ready 🪞',
+        caption: 'Aashu meri earring kaisi h?',
       },
       {
         src: 'assets/IMG-20261227-WA0039.jpg',
