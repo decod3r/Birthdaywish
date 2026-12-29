@@ -2025,3 +2025,48 @@ body {
   gap: 0.7rem;
   flex-wrap: wrap;
 }
+
+/* ==========================================================================
+   THANK YOU PAGE
+   ========================================================================== */
+.thankyou-card {
+  position: relative;
+  max-width: 680px;
+  margin: 1.5rem auto 1rem;
+  background: var(--card-white);
+  border-radius: var(--radius-card);
+  border: 2px solid var(--border-soft);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 2.75rem);
+  box-shadow: var(--shadow-cozy);
+  text-align: center;
+}
+
+.thankyou-lead {
+  color: var(--ink-caramel);
+  font-size: 1.08rem;
+  max-width: 48ch;
+  margin: 0.75rem auto 1.65rem;
+}
+
+.thanks-credit-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--bg-butter);
+  border: 2px dashed rgba(224, 142, 11, 0.45);
+  border-radius: 18px;
+  padding: 0.85rem 1.35rem;
+  box-shadow: 0 8px 20px -10px rgba(224, 142, 11, 0.25);
+}
+
+.thanks-credit-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.thanks-credit-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--ink-cocoa);
+}

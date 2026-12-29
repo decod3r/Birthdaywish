@@ -1384,31 +1384,7 @@
     const wishText = document.getElementById('wishText');
     const bloomAllBtn = document.getElementById('bloomAllBtn');
     const bonusBox = document.getElementById('bonusSunflowerBox');
-    const claimVoucherBtn = document.getElementById('claimVoucherBtn');
-    const voucherStamp = document.getElementById('voucherStamp');
     const bloomed = new Set();
-
-    const applyClaimedState = () => {
-      if (voucherStamp) voucherStamp.hidden = false;
-      if (claimVoucherBtn) {
-        claimVoucherBtn.textContent = 'Voucher Claimed ♡';
-        claimVoucherBtn.disabled = true;
-      }
-    };
-
-    if (localStorage.getItem('anamta_voucher_claimed') === 'true') {
-      applyClaimedState();
-    }
-
-    if (claimVoucherBtn) {
-      claimVoucherBtn.addEventListener('click', () => {
-        localStorage.setItem('anamta_voucher_claimed', 'true');
-        applyClaimedState();
-        playFanfare();
-        spawnCelebration(60, true);
-        spawnSunflowerBloom(18);
-      });
-    }
 
     const flowerSVG = `
       <svg class="sunflower-icon" viewBox="0 0 64 64" aria-hidden="true">
@@ -2099,7 +2075,12 @@
           clearTimeout(bouquetTimer);
           bouquetTimer = null;
         }
+        const revealEl = bouquetOverlay ? bouquetOverlay.querySelector('#bouquetReveal') : null;
+        const bouquetShown = revealEl && !revealEl.hidden;
         if (bouquetOverlay) bouquetOverlay.hidden = true;
+        if (bouquetShown) {
+          window.location.href = 'thankyou.html';
+        }
       };
 
       bouquetOverlay.querySelector('#bouquetCloseBtn').addEventListener('click', closeBouquet);
